@@ -73,7 +73,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .hero-img-stats{position:absolute;top:2rem;right:-1.5rem;background:var(--gold-gradient);border-radius:14px;padding:1rem 1.2rem;color:white;text-align:center}
 .hero-img-stats .num{font-family:'Libre Baskerville',serif;font-size:1.8rem;font-weight:700;line-height:1;color:var(--white)}
 .hero-img-stats .lbl{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.75;margin-top:0.2rem}
-
+.google-reviews{background:var(--blue); color:white; text-decoration: none; font-weight:600;font-size:0.85rem;border:none;cursor:pointer}
+.google-reviews:hover{color:#d0ecff;transform:translateY(-2px)}
 /* SECTION COMMONS */
 section{padding:6rem 2rem}
 .container{max-width:1200px;margin:0 auto}
@@ -84,7 +85,7 @@ section{padding:6rem 2rem}
 
 /* REVIEWS STRIP */
 .reviews-strip{background:var(--blue);padding:4rem 2rem}
-.reviews-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.reviews-grid{max-width:1200px;margin:1rem auto 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
 .review-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem}
 .review-stars{display:flex;gap:3px;margin-bottom:0.75rem}
 .review-stars span{color:#F5C842;font-size:0.9rem}
@@ -237,6 +238,10 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
     <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
   </symbol>
 
+<symbol id="icon-reviews" viewBox="0 0 16 16">
+  <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/>
+ </symbol>
+  
   <symbol id="icon-email" viewBox="0 0 16 16">
     <path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/>
     <path d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791"/>
@@ -315,9 +320,9 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
 
 <!-- REVIEWS -->
 <div class="reviews-strip">
+  <a href="https://www.google.com/maps/place/Rivers+Dental+Clinic/@5.6455091,-0.2513792,17z/data=!4m18!1m9!3m8!1s0xfdf9901e738275d:0x85a35b8f87171a2c!2sRivers+Dental+Clinic!8m2!3d5.6455091!4d-0.2465136!9m1!1b1!16s%2Fg%2F11nn2krj_5!3m7!1s0xfdf9901e738275d:0x85a35b8f87171a2c!8m2!3d5.6455091!4d-0.2465136!9m1!1b1!16s%2Fg%2F11nn2krj_5?entry=ttu&g_ep=EgoyMDI2MDMxMC4wIKXMDSoASAFQAw%3D%3D" class="google-reviews"><svg class="icon-svgs"><use href="#icon-reviews"/></svg> Google Reviews</a>
   <div class="reviews-grid">
-    <a href="https://www.google.com/maps/place/Rivers+Dental+Clinic/@5.6455091,-0.2513792,17z/data=!4m18!1m9!3m8!1s0xfdf9901e738275d:0x85a35b8f87171a2c!2sRivers+Dental+Clinic!8m2!3d5.6455091!4d-0.2465136!9m1!1b1!16s%2Fg%2F11nn2krj_5!3m7!1s0xfdf9901e738275d:0x85a35b8f87171a2c!8m2!3d5.6455091!4d-0.2465136!9m1!1b1!16s%2Fg%2F11nn2krj_5?entry=ttu&g_ep=EgoyMDI2MDMxMC4wIKXMDSoASAFQAw%3D%3D" class="btn-primary"><svg class="icon-svgs"><use href="#icon-directions"/></svg> Google Reviews</a>
-    <div class="review-card">
+      <div class="review-card">
       <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
       <p class="review-text">"I have never seen a doctor with so much patience. Your service is top notch."</p>
       <div class="review-author">— Makinda Asante</div>
@@ -601,6 +606,7 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </body>
 
 </html>
+
 
 
 
