@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rivers Dental Clinic — Gentle Dental Care You Can Trust</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0A3A63;
+  --sky:#4DA6FF;
+  --teal:#00A9A5;
+  --teal-light:#E6F7F7;
+  --white:#FFFFFF;
+  --off-white:#F8FCFC;
+  --light-gray:#F2F6F9;
+  --muted:#6B7A8D;
+  --border:#D8E8F0;
+  --text:#1A2B3C;
+  --gold-gradient: linear-gradient(135deg,#F5C842 0%,#F2A900 90%)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+
+dl, ol, ul, p {
+    margin: 0;
+    padding: 0;
+}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none}
+.nav-logo-img{width:44px;height:44px;object-fit:contain}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1.1}
+.nav-brand-name{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;color:var(--blue)}
+.nav-brand-sub{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);font-weight:500}
+.nav-links{display:flex;gap:1.75rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text);text-decoration:none;font-size:0.82rem;font-weight:500;opacity:0.75;transition:opacity 0.2s,color 0.2s}
+.nav-links a:hover{opacity:1;color:var(--teal)}
+.nav-cta{background:var(--teal)!important;color:white!important;padding:0.6rem 1.4rem;border-radius:100px;opacity:1!important;font-weight:600!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--blue)!important}
+.nav-phone{font-size:0.82rem;font-weight:600;color:var(--blue)!important;opacity:1!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--blue);border-radius:2px;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:white;border-bottom:1px solid var(--border);padding:1.5rem 2rem;z-index:199;flex-direction:column;gap:1rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:0.9rem;font-weight:500;padding:0.5rem 0;border-bottom:1px solid var(--border)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6rem 2rem 4rem;max-width:1200px;margin:0 auto;gap:4rem}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--teal-light);border:1px solid rgba(0,169,165,0.25);color:var(--teal);font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.45rem 1rem;border-radius:100px;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.15;color:var(--blue);margin-bottom:1.2rem;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-size:1rem;line-height:1.85;color:var(--muted);margin-bottom:2rem;max-width:420px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{background:var(--teal);color:white;padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition: 0.2s,transform 0.2s;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--blue);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--blue);padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;border:2px solid var(--blue);transition:all 0.2s}
+.btn-secondary:hover{background:var(--blue);color:white}
+.hero-trust{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.hero-stars{display:flex;gap:3px}
+.hero-stars span{color:#F5C842;font-size:1rem}
+.hero-trust-text{font-size:0.8rem;color:var(--muted)}
+.hero-trust-text strong{color:var(--blue)}
+.hero-visual{position:relative}
+.hero-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+.hero-img-badge{position:absolute;bottom:2rem;left:-2rem;background:white;border-radius:16px;padding:1rem 1.25rem;box-shadow:0 8px 32px rgba(10,58,99,0.12);display:flex;align-items:center;gap:0.75rem}
+.badge-icon{width:40px;height:40px;background:var(--teal-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.badge-text strong{display:block;font-size:0.82rem;font-weight:700;color:var(--blue)}
+.badge-text span{font-size:0.7rem;color:var(--muted)}
+.hero-img-stats{position:absolute;top:2rem;right:-1.5rem;background:var(--gold-gradient);border-radius:14px;padding:1rem 1.2rem;color:white;text-align:center}
+.hero-img-stats .num{font-family:'Libre Baskerville',serif;font-size:1.8rem;font-weight:700;line-height:1;color:var(--white)}
+.hero-img-stats .lbl{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.75;margin-top:0.2rem}
+
+/* SECTION COMMONS */
+section{padding:6rem 2rem}
+.container{max-width:1200px;margin:0 auto}
+.section-tag{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--teal);font-weight:600;display:block;margin-bottom:0.75rem}
+.section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--blue);margin-bottom:1rem;font-weight:700;line-height:1.2}
+.section-title em{font-style:italic;color:var(--teal)}
+.section-sub{font-size:0.92rem;line-height:1.85;color:var(--muted);max-width:560px}
+
+/* REVIEWS STRIP */
+.reviews-strip{background:var(--blue);padding:4rem 2rem}
+.reviews-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.review-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem}
+.review-stars{display:flex;gap:3px;margin-bottom:0.75rem}
+.review-stars span{color:#F5C842;font-size:0.9rem}
+.review-text{font-size:0.83rem;line-height:1.75;color:rgba(255,255,255,0.82);margin-bottom:1rem;font-style:italic}
+.review-author{font-size:0.72rem;font-weight:600;color:var(--sky);letter-spacing:0.05em}
+
+/* WHY US */
+.why-section{background:var(--off-white)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem}
+.why-card{background:white;border:1px solid var(--border);border-radius:20px;padding:2rem;transition:box-shadow 0.2s,transform 0.2s}
+.why-card:hover{box-shadow:0 8px 32px rgba(10,58,99,0.1);transform:translateY(-4px)}
+.why-icon{width:52px;height:52px;border-radius:14px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.2rem}
+.why-card h3{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--blue);margin-bottom:0.5rem;font-weight:700}
+.why-card p{font-size:0.8rem;line-height:1.8;color:var(--muted)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:3rem}
+.service-item{background:white;padding:2rem;display:flex;gap:1.2rem;align-items:start;transition: 0.2s}
+.service-item:hover{background:var(--teal-light)}
+.service-num{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--teal);opacity:0.5;min-width:2rem}
+.service-info h3{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--blue);margin-bottom:0.4rem;font-weight:700}
+.service-info p{font-size:0.79rem;line-height:1.75;color:var(--muted)}
+
+/* GALLERY */
+.gallery-section{background:var(--light-gray)}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:220px 220px;gap:0.75rem;margin-top:2.5rem}
+.gi{border-radius:16px;overflow:hidden}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease}
+.gi:hover img{transform:scale(1.05)}
+.gi1{grid-column:1/6;grid-row:1/3}
+.gi2{grid-column:6/9}
+.gi3{grid-column:9/13}
+.gi4{grid-column:6/10}
+.gi5{grid-column:10/13}
+
+/* MEET DENTIST */
+.dentist-section{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto}
+.dentist-img-wrap{position:relative}
+.dentist-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;display:block}
+.dentist-quote{position:absolute;bottom:-2rem;right:-2rem;background:var(--teal);color:white;padding:1.5rem 1.75rem;border-radius:18px;max-width:260px}
+.dentist-quote p{font-size:0.82rem;line-height:1.7;font-style:italic;margin-bottom:0.75rem}
+.dentist-quote cite{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;opacity:0.85}
+.dentist-content .section-tag{margin-top:0}
+.dentist-credentials{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.cred-pill{padding:0.4rem 0.9rem;border-radius:100px;background:var(--teal-light);color:var(--teal);font-size:0.7rem;font-weight:600;border:1px solid rgba(0,169,165,0.2)}
+
+/* ACCESSIBILITY */
+.access-bar{background:var(--blue);padding:2.5rem 2rem}
+.access-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.access-title{font-family:'Libre Baskerville',serif;font-size:1.2rem;color:white;font-weight:700}
+.access-items{display:flex;gap:2rem;flex-wrap:wrap}
+.access-item{display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.82);font-size:0.8rem}
+.access-item span:first-child{font-size:1.1rem}
+
+/* HOURS & LOCATION */
+.info-section{background:var(--off-white)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid var(--border)}
+.hours-table tr:last-child{border-bottom:none}
+.hours-table td{padding:0.8rem 0;font-size:0.85rem}
+.hours-table td:first-child{color:var(--blue);font-weight:600}
+.hours-table td:last-child{color:var(--muted);text-align:right}
+.hours-table tr.closed td{opacity:0.4}
+.map-embed{border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.map-embed iframe{width:100%;height:320px;display:block;border:none}
+
+/* APPOINTMENT */
+.appt-section{background:linear-gradient(135deg,var(--blue) 0%,#0d5295 100%);color:white;text-align:center}
+.appt-section .section-tag{color:var(--sky);justify-content:center;display:flex}
+.appt-section .section-title{color:white;text-align:center;margin:0 auto 1rem}
+.appt-section .section-sub{color:rgba(255,255,255,0.7);margin:0 auto 2.5rem;text-align:center}
+.appt-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-white{background:white;color:var(--blue);padding:1rem 2.5rem;border-radius:100px;font-weight:700;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s,box-shadow 0.2s}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+.btn-outline-white{background:transparent;color:white;padding:1rem 2.5rem;border-radius:100px;font-weight:600;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;border:2px solid rgba(255,255,255,0.4);transition:all 0.2s}
+.btn-outline-white:hover{background:rgba(255,255,255,0.1);border-color:white}
+
+/* STICKY CTA */
+.sticky-cta{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;display:flex;flex-direction:column;gap:0.5rem;align-items:flex-end}
+.sticky-btn{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.2rem;border-radius:100px;font-weight:700;font-size:0.78rem;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:transform 0.2s}
+.sticky-btn:hover{transform:scale(1.05)}
+.sticky-call{background:var(--blue);color:white}
+.sticky-wa{background:#25D366;color:white}
+
+/* FOOTER */
+footer{background:var(--text);padding:3.5rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand{display:inline-grid;align-self:center}
+.footer-logo-img{width:90px;height:90px;object-fit:cover;border-radius:50%}
+.footer-brand-name{font-family:'Libre Baskerville',serif; font-size:1.4rem;font-weight:700;color:white}
+.footer-desc{font-size:0.8rem;line-height:1.9;color:rgba(255,255,255,0.5);max-width:260px}
+.footer-col h4{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{font-size:0.8rem;color:rgba(255,255,255,0.55);margin-bottom:0.6rem;line-height:1.6}
+.footer-col a{color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s}
+.footer-col a:hover{color:var(--sky)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:0.68rem;color:rgba(255,255,255,0.3)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:5rem 1.5rem 3rem;gap:2.5rem}
+  .hero-visual{order:-1}
+  .hero-img-badge{left:1rem;bottom:1rem}
+  .hero-img-stats{top:1rem;right:1rem}
+  .dentist-section{grid-template-columns:1fr;gap:4rem}
+  .dentist-quote{right:1rem;bottom:-1rem}
+  .info-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gi1,.gi2,.gi3,.gi4,.gi5{grid-column:auto;grid-row:auto;height:200px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2rem}
+  nav .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:4rem 1.5rem}
+}
+
+.icon-svgs{
+  width:16px;
+  height:16px;
+  fill:currentColor;
+}
+
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-telephone" viewBox="0 0 16 16">
+    <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+  </symbol>
+
+  <symbol id="icon-whatsapp" viewBox="0 0 16 16">
+    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+  </symbol>
+
+  <symbol id="icon-location" viewBox="0 0 16 16">
+    <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+  </symbol>
+
+  <symbol id="icon-calendar" viewBox="0 0 16 16">
+    <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+  </symbol>
+
+  <symbol id="icon-directions" viewBox="0 0 16 16">
+    <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
+  </symbol>
+
+  <symbol id="icon-email" viewBox="0 0 16 16">
+    <path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/>
+    <path d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791"/>
+  </symbol>
+</svg>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <img class="nav-logo-img" src="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png" alt="Rivers Dental Clinic Logo" style="width: 80px; height: 80px;">
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Rivers Dental Clinic</span>
+        <span class="nav-brand-sub">Gentle Care You Can Trust</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="tel:0302448742" class="nav-phone"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> 0302 448742</a></li>
+      <li><a href="#appointment" class="nav-cta">Book Appointment</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#hours" onclick="toggleMenu()">Hours & Location</a>
+  <a href="tel:0302448742"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call: 0302 448742</a>
+  <a href="#appointment" onclick="toggleMenu()" style="background:var(--teal);color:white;border-radius:8px;padding:0.75rem 1rem;text-align:center;border:none;font-weight:600">Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<section style="padding:0">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Trusted by many</div>
+      <h1>Gentle Dental Care<br>You Can <em>Trust</em></h1>
+      <p class="hero-sub">Professional, patient-focused dental care in Taifa. We take our time so you feel comfortable and confident every step of the way.</p>
+      <div class="hero-actions">
+        <a href="#appointment" class="btn-primary"><svg class="icon-svgs"><use href="#icon-calendar"/></svg> Book Appointment</a>
+        <a href="tel:0302448742" class="btn-secondary"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call Clinic</a>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="hero-trust-text"><strong>5.0 rating</strong> · Loved by patients</p>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <img class="hero-img-main" src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepuqyTSV5V--mhnRtg9Wesy3ZavY-MdssJnGuN7RGf9PLWV3cTic2gh64ExIG_gi61AoWF3OJYTUfibwbI0ItECrWzPjIYJZMyHH_EgVUoaVB21ulJtz1qp35k0WhZUkappAL08=w1200-h900-k-no" alt="Rivers Dental Clinic" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=800&auto=format'">
+      <div class="hero-img-badge">
+        <div class="badge-icon">🦷</div>
+        <div class="badge-text">
+          <strong>Painless Treatments</strong>
+          <span>Gentle approach always</span>
+        </div>
+      </div>
+      <div class="hero-img-stats">
+        <div class="num">5★</div>
+        <div class="lbl">Patient<br>Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<div class="reviews-strip">
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">"I have never seen a doctor with so much patience. Your service is top notch."</p>
+      <div class="review-author">— Makinda Asante</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">"The dentist made me feel at ease and explained everything clearly. Wonderful experience."</p>
+      <div class="review-author">— Sandy Cal</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">"From reception to treatment, the experience was amazing. Highly recommended."</p>
+      <div class="review-author">— Paa Kwesi</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="review-text">"Very friendly team and down-to-earth services. The best dental clinic in Taifa."</p>
+      <div class="review-author">— Godson Boateng</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="container">
+    <span class="section-tag">Why Patients Choose Us</span>
+    <h2 class="section-title">Dental Care With <em>Patience</em><br>and Comfort</h2>
+    <p class="section-sub">We understand many people feel nervous about dental visits. Everything we do is designed to put you at ease from the moment you walk in.</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🌿</div>
+        <h3>Gentle & Patient Care</h3>
+        <p>Our team takes the time to explain every procedure and make sure you're comfortable before we begin. No rushing, ever.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💊</div>
+        <h3>Painless Treatments</h3>
+        <p>Our approach focuses on reducing discomfort so your treatment is smooth, relaxed, and stress-free from start to finish.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">😊</div>
+        <h3>Friendly Environment</h3>
+        <p>From the reception desk to the treatment room, every patient is welcomed with genuine warmth and professional respect.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔬</div>
+        <h3>Clear Explanations</h3>
+        <p>We believe informed patients feel calmer. We walk you through every step so there are no surprises during your treatment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Our Dental <em>Services</em></h2>
+    <p class="section-sub">From routine checkups to treatments, we provide comprehensive dental care with a gentle touch.</p>
+    <div class="services-grid reveal">
+      <div class="service-item">
+        <span class="service-num">01</span>
+        <div class="service-info">
+          <h3>Dental Checkups</h3>
+          <p>Routine exams to keep your teeth healthy and catch any issues early before they become bigger problems.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-num">02</span>
+        <div class="service-info">
+          <h3>Professional Teeth Cleaning</h3>
+          <p>Remove plaque buildup, maintain fresh breath, and keep your gums healthy with a thorough professional clean.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-num">03</span>
+        <div class="service-info">
+          <h3>Tooth Fillings</h3>
+          <p>Repair cavities with care and precision, restoring your tooth's strength and protecting it from further damage.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-num">04</span>
+        <div class="service-info">
+          <h3>Tooth Extraction</h3>
+          <p>Safe and as comfortable as possible removal when necessary, with aftercare guidance to support your recovery.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-num">05</span>
+        <div class="service-info">
+          <h3>Dental Consultation</h3>
+          <p>Get clear, honest advice and professional guidance on your dental health — no jargon, just helpful explanations.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <span class="service-num">06</span>
+        <div class="service-info">
+          <h3>Oral Health Education</h3>
+          <p>Learn the best practices for daily dental care, tailored to your specific teeth and lifestyle at home.</p>
+        </div>
+      </div>
+    </div>
+    <p style="text-align: center; font-size:0.9rem;line-height:1.75;color:var(--muted)">and more...</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <span class="section-tag">Inside Rivers Dental</span>
+    <h2 class="section-title">Our <em>Clinic</em></h2>
+    <p class="section-sub">A clean, welcoming environment designed to help you relax during your visit.</p>
+    <div class="gallery-grid">
+      <div class="gi gi1"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo4zenAJ2UIC0dpf8JdwYkqigSIerCmxlJGwNxW7o-jpefjJ-36IR4_Gq_rqLPhDHSoIdCRGwFq57CcWIohfSWQ1fMgPDq38WCmXN-Lnei2IFwKhBmPfvfz6iW8VFzS-5ce_GxX=w1200-h800-k-no" alt="Clinic exterior"></div>
+      <div class="gi gi2"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwersiFfSctEgymeaIkB8_lQs5iuB6aK1YF1e5wTvDXBjUtzta34JY37VSJKGGz0CC7Xut1I412sGlRuQ8CIkc8haU_BvlfgBTLSHiZswUX-7UgOrgsUubaYTdT9S4rLUpQSiRQg2=w1200-h800-k-no" alt="Clinic interior"></div>
+      <div class="gi gi3"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerywEvhATTC3Ilf8sIDtU2fqtU-pW9MD2b7KVkXF9nMPn0HKCPhYw3XDrjRr1bS32IjFi1VIhFZVzT04hgm2wCtNHi5rbMZ2mMkGRK0Er8aTrUsVa2kkedtba4EsW0IfrQNWe_q=w1200-h800-k-no" alt="Clinic room"></div>
+      <div class="gi gi4"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepsne5psIyfPIFwwyKW9pr8qsika7KZoEJxV4cTkJcSyrCItPahYQYg1xq4WxO4LzUxIEBy_oXluQJjO_uS7Vfq0-pYnfPbmq63hrVnU1WBeZ3QlswYGzJybZYU-kLZ0AydmWs=w1200-h900-k-no" alt="Clinic view'"></div>
+      <div class="gi gi5"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepuqyTSV5V--mhnRtg9Wesy3ZavY-MdssJnGuN7RGf9PLWV3cTic2gh64ExIG_gi61AoWF3OJYTUfibwbI0ItECrWzPjIYJZMyHH_EgVUoaVB21ulJtz1qp35k0WhZUkappAL08=w1200-h900-k-no" alt="Treatment room"></div>
+ 
+    </div>
+  </div>
+</section>
+
+<!-- MEET DENTIST -->
+<section>
+  <div class="dentist-section">
+    <div class="dentist-img-wrap reveal">
+      <img class="dentist-img" src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwersiFfSctEgymeaIkB8_lQs5iuB6aK1YF1e5wTvDXBjUtzta34JY37VSJKGGz0CC7Xut1I412sGlRuQ8CIkc8haU_BvlfgBTLSHiZswUX-7UgOrgsUubaYTdT9S4rLUpQSiRQg2=w1200-h800-k-no" alt="Dr. Boateng" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800'">
+      <div class="dentist-quote">
+        <p>"Every patient deserves to feel calm, informed, and cared for. That's what we deliver, every single visit."</p>
+        <cite>— Dr. Boateng</cite>
+      </div>
+    </div>
+    <div class="dentist-content reveal">
+      <span class="section-tag">Meet the Dentist</span>
+      <h2 class="section-title">Dr. <em>Boateng</em></h2>
+      <p style="font-size:0.9rem;line-height:1.9;color:var(--muted);margin-bottom:1rem">Known by her patients for exceptional patience and kindness, Dr. Boateng takes the time to explain every procedure clearly and ensure every patient feels completely relaxed before treatment begins.</p>
+      <p style="font-size:0.9rem;line-height:1.9;color:var(--muted);margin-bottom:1.5rem">Many first-time visitors who have said they were always nervous about dental visits, have said they leave feeling calm, reassured, and genuinely cared for.</p>
+      <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem">
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Patient and unhurried approach</div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Clear explanations before every step</div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Gentle techniques to minimise discomfort</div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Trusted by families across Taifa</div>
+      </div>
+      <div class="dentist-credentials">
+        <span class="cred-pill">Professional Dentist</span>
+        <span class="cred-pill">Patient-First Philosophy</span>
+        <span class="cred-pill">Gentle Techniques</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSIBILITY -->
+<div class="access-bar">
+  <div class="access-inner">
+    <p class="access-title">Accessible for Everyone</p>
+    <div class="access-items">
+      <div class="access-item"><span>♿</span> Wheelchair Accessible Entrance</div>
+      <div class="access-item"><span>🅿️</span> Wheelchair Accessible Parking</div>
+      <div class="access-item"><span>🚻</span> Wheelchair Accessible Restroom</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOURS & LOCATION -->
+<section class="info-section" id="hours">
+  <div class="container">
+    <span class="section-tag">Find Us</span>
+    <h2 class="section-title">Hours & <em>Location</em></h2>
+    <div class="info-grid">
+      <div>
+        <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--blue);margin-bottom:1.25rem">Opening Hours</h3>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>8:00 AM – 5:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>8:00 AM – 5:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>8:00 AM – 5:00 PM</td></tr>
+          <tr><td>Thursday</td><td>8:00 AM – 5:00 PM</td></tr>
+          <tr><td>Friday</td><td>8:00 AM – 5:00 PM</td></tr>
+          <tr><td>Saturday</td><td>12:00 PM – 4:00 PM</td></tr>
+          <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <div style="margin-top:2rem;padding:1.5rem;background:white;border-radius:16px;border:1px solid var(--border)">
+          <h3 style="font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--blue);margin-bottom:1rem">Contact & Address</h3>
+          <div style="display:flex;flex-direction:column;gap:0.75rem">
+            <div style="display:flex;gap:0.75rem;align-items:start">
+              <span style="font-size:1rem;margin-top:1px"><svg class="icon-svgs"><use href="#icon-location"/></svg></span>
+              <div>
+                <div style="font-size:0.82rem;font-weight:600;color:var(--blue)">Opposite GOIL Filling Station</div>
+                <div style="font-size:0.8rem;color:var(--muted)">Tantra Street, Taifa, Accra</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.75rem;align-items:center">
+              <span style="font-size:1rem"><svg class="icon-svgs"><use href="#icon-telephone"/></svg></span>
+              <a href="tel:0302448742" style="font-size:0.85rem;font-weight:600;color:var(--teal);text-decoration:none">0302 448742</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--blue);margin-bottom:1.25rem">Find Us on the Map</h3>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.8!2d-0.2465136!3d5.6455091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9901e738275d%3A0x85a35b8f87171a2c!2sRivers%20Dental%20Clinic!5e0!3m2!1sen!2sgh!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/KM9bcfFeFxCbfNF3A" target="_blank" class="btn-primary" style="margin-top:1rem;display:inline-flex"> <svg class="icon-svgs"><use href="#icon-directions"/></svg> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT CTA -->
+<section class="appt-section" id="appointment">
+  <div class="container" style="max-width:700px">
+    <span class="section-tag">Book Today</span>
+    <h2 class="section-title">Ready for a Healthier<br><em>Smile?</em></h2>
+    <p class="section-sub">Appointments are recommended so we can give you the full time and attention you deserve. Call us or send a message on WhatsApp.</p>
+    <div class="appt-btns">
+      <a href="tel:0302448742" class="btn-white"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call 0302 448742</a>
+      <a href="https://wa.me/233269420123?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Rivers%20Dental%20Clinic." target="_blank" class="btn-outline-white"><svg class="icon-svgs"><use href="#icon-whatsapp"/></svg> WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div  style="display:grid; justify-content: center;">
+      <div class="footer-brand">
+        <img class="footer-logo-img" src="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png" alt="Rivers Dental Clinic">
+        <span class="footer-brand-name">Rivers Dental Clinic</span>
+      </div>
+      <p class="footer-desc">Gentle dental care for individuals and families in Taifa, Accra. Where your comfort always comes first.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#hours">Hours & Location</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><svg class="icon-svgs"><use href="#icon-telephone"/></svg> <a href="tel:0302448742">0302 448742</a></li>
+        <li><svg class="icon-svgs"><use href="#icon-location"/></svg> <a href="https://maps.app.goo.gl/KM9bcfFeFxCbfNF3A" target="_blank">Opposite GOIL Station</a></li>
+        <li><svg class="icon-svgs"><use href="#icon-email"/></svg> <a href="mailto:riversdentalghana@gmail.com" target="_blank">Send us a Email</a></li>
+        <li>Tantra Street, Taifa</li>
+        <li>Accra, Ghana</li>
+        <li style="margin-top:0.5rem;color:rgba(255,255,255,0.4);font-size:0.72rem">Mon–Fri: 8am–5pm</li>
+        <li style="color:rgba(255,255,255,0.4);font-size:0.72rem">Sat: 12pm–4pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rivers Dental Clinic · Taifa, Accra, Ghana · All rights reserved</p>
+    <p>Gentle Dentistry You Can Trust</p>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta">
+  <a href="https://wa.me/233269420123?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="sticky-btn sticky-wa"><svg class="icon-svgs"><use href="#icon-whatsapp"/></svg> WhatsApp</a>
+  <a href="tel:0302448742" class="sticky-btn sticky-call"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call Now</a>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
