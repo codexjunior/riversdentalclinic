@@ -191,7 +191,7 @@
     slots.forEach((slot) => {
       const opt = document.createElement("option");
       opt.value = slot.iso;
-      opt.textContent = slot.available ? slot.label : `${slot.label} — Unavailable`;
+      opt.textContent = slot.available ? slot.label : `${slot.label} — Booked`;
       opt.disabled = !slot.available;
       if (!slot.available) opt.classList.add("slot-unavailable");
       timeSelect.appendChild(opt);
