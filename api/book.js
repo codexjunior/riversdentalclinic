@@ -1,16 +1,19 @@
 /**
  * /api/book.js
- * Creates a Google Calendar event for the requested appointment,
- * after performing a server-side double-check that the slot is still free.
+ * Creates a Google Calendar event and sends a confirmation email via Gmail + nodemailer.
  *
  * POST body (JSON):
- *   { name, phone, service, date, timeIso }
+ *   { name, phone, email, service, date, timeIso }
  */
 
 const { google } = require("googleapis");
+const nodemailer = require("nodemailer");
 
 const TIMEZONE = "Africa/Accra";
 const SLOT_DURATION_MINS = 60;
+const CLINIC_PHONE = "0302 448742";
+const CLINIC_NAME = "Rivers Dental Clinic";
+const CLINIC_ADDRESS = "Tantra Street, Taifa, Accra (Opposite GOIL Filling Station)";
 
 const SERVICES = [
   "Dental Checkup",
@@ -23,7 +26,7 @@ const SERVICES = [
   "Orthodontic Consultation",
 ];
 
-// ─── Build Google auth client (full read+write scope) ─────────────────────────
+// ─── Google Calendar auth ─────────────────────────────────────────────────────
 function getAuthClient() {
   const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
   return new google.auth.GoogleAuth({
@@ -32,13 +35,26 @@ function getAuthClient() {
   });
 }
 
+// ─── Nodemailer Gmail transporter ─────────────────────────────────────────────
+function getMailTransporter() {
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.GMAIL_USER,       // your Gmail address
+      pass: process.env.GMAIL_APP_PASSWORD, // your Gmail App Password
+    },
+  });
+}
+
 // ─── Validate input ───────────────────────────────────────────────────────────
 function validateBody(body) {
-  const { name, phone, service, date, timeIso } = body;
+  const { name, phone, email, service, date, timeIso } = body;
   if (!name || typeof name !== "string" || name.trim().length < 2)
     return "Full name is required.";
-  if (!phone || phone.replace(/\s/g, "").length < 10)
+  if (!phone || phone.replace(/\s/g, "").length < 7)
     return "A valid phone number is required.";
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return "A valid email address is required.";
   if (!service || !SERVICES.includes(service))
     return "Please select a valid service.";
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date))
@@ -48,10 +64,9 @@ function validateBody(body) {
   return null;
 }
 
-// ─── Server-side availability check ──────────────────────────────────────────
+// ─── Slot availability check ──────────────────────────────────────────────────
 async function isSlotStillFree(auth, slotStartIso) {
   const calendar = google.calendar({ version: "v3", auth });
-
   const slotStart = new Date(slotStartIso);
   const slotEnd = new Date(slotStart.getTime() + SLOT_DURATION_MINS * 60 * 1000);
 
@@ -69,24 +84,17 @@ async function isSlotStillFree(auth, slotStartIso) {
 }
 
 // ─── Create calendar event ────────────────────────────────────────────────────
-async function createCalendarEvent(auth, { name, phone, service, timeIso }) {
+async function createCalendarEvent(auth, { name, phone, email, service, timeIso }) {
   const calendar = google.calendar({ version: "v3", auth });
- 
   const startTime = new Date(timeIso);
   const endTime = new Date(startTime.getTime() + SLOT_DURATION_MINS * 60 * 1000);
- 
+
   const event = {
     summary: `${service} — ${name}`,
-    description: `Patient: ${name}\nPhone: ${phone}\nService: ${service}\nBooked via: Rivers Dental Clinic website`,
-    location: "Rivers Dental Clinic, Tantra Street, Taifa, Accra",
-    start: {
-      dateTime: startTime.toISOString(),
-      timeZone: TIMEZONE,
-    },
-    end: {
-      dateTime: endTime.toISOString(),
-      timeZone: TIMEZONE,
-    },
+    description: `Patient: ${name}\nPhone: ${phone}\nEmail: ${email}\nService: ${service}\nBooked via: Rivers Dental Clinic website`,
+    location: CLINIC_ADDRESS,
+    start: { dateTime: startTime.toISOString(), timeZone: TIMEZONE },
+    end: { dateTime: endTime.toISOString(), timeZone: TIMEZONE },
     reminders: {
       useDefault: false,
       overrides: [
@@ -95,13 +103,135 @@ async function createCalendarEvent(auth, { name, phone, service, timeIso }) {
       ],
     },
   };
- 
+
   const response = await calendar.events.insert({
     calendarId: process.env.GOOGLE_CALENDAR_ID,
     requestBody: event,
   });
- 
   return response.data;
+}
+
+// ─── Format date/time for email ───────────────────────────────────────────────
+function formatDateTime(timeIso) {
+  const date = new Date(timeIso);
+  const dateStr = date.toLocaleDateString("en-GH", {
+    weekday: "long", year: "numeric", month: "long", day: "numeric",
+    timeZone: TIMEZONE,
+  });
+  const timeStr = date.toLocaleTimeString("en-GH", {
+    hour: "2-digit", minute: "2-digit", hour12: true,
+    timeZone: TIMEZONE,
+  });
+  return { dateStr, timeStr };
+}
+
+// ─── Send confirmation email via Gmail ────────────────────────────────────────
+async function sendConfirmationEmail({ name, phone, email, service, timeIso }) {
+  const transporter = getMailTransporter();
+  const { dateStr, timeStr } = formatDateTime(timeIso);
+
+  await transporter.sendMail({
+    from: `"${CLINIC_NAME}" <${process.env.GMAIL_USER}>`,
+    to: email,
+    subject: `Appointment Confirmed — ${service} on ${dateStr}`,
+    html: `
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f2f6f9;font-family:'Helvetica Neue',Arial,sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f6f9;padding:40px 16px">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(10,58,99,0.08)">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:#0A3A63;padding:32px 40px;text-align:center">
+            <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#4DA6FF;font-weight:600">Rivers Dental Clinic</p>
+            <h1 style="margin:0;font-size:22px;font-weight:700;color:#ffffff">Appointment Confirmed ✓</h1>
+          </td>
+        </tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td style="padding:32px 40px 0">
+            <p style="margin:0;font-size:15px;color:#1A2B3C;line-height:1.6">
+              Hi <strong>${name}</strong>,<br>
+              Your appointment has been successfully booked. Here are your details:
+            </p>
+          </td>
+        </tr>
+
+        <!-- Ticket -->
+        <tr>
+          <td style="padding:24px 40px">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#F2F6F9;border-radius:14px;overflow:hidden;border:1px solid #D8E8F0">
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Service</p>
+                  <p style="margin:0;font-size:16px;font-weight:700;color:#0A3A63">${service}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Date</p>
+                  <p style="margin:0;font-size:16px;font-weight:700;color:#0A3A63">${dateStr}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Time</p>
+                  <p style="margin:0;font-size:16px;font-weight:700;color:#0A3A63">${timeStr}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Patient</p>
+                  <p style="margin:0;font-size:15px;color:#1A2B3C">${name}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 24px">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Location</p>
+                  <p style="margin:0;font-size:15px;color:#1A2B3C">${CLINIC_ADDRESS}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Cancellation notice -->
+        <tr>
+          <td style="padding:0 40px 24px">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E6;border-radius:12px;border:1px solid #F5C842">
+              <tr>
+                <td style="padding:16px 20px">
+                  <p style="margin:0;font-size:13px;color:#7A5C00;line-height:1.6">
+                    <strong>Need to cancel or reschedule?</strong><br>
+                    Please call us at least 2 hours before your appointment:<br>
+                    <a href="tel:${CLINIC_PHONE.replace(/\s/g, "")}" style="color:#0A3A63;font-weight:700;text-decoration:none">📞 ${CLINIC_PHONE}</a>
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
+            <p style="margin:0;font-size:12px;color:#6B7A8D;line-height:1.8">
+              ${CLINIC_NAME} · Tantra Street, Taifa, Accra<br>
+              Mon–Fri: 9:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`,
+  });
 }
 
 // ─── Handler ──────────────────────────────────────────────────────────────────
@@ -111,40 +241,48 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
- 
+
   let body;
   try {
     body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
   } catch {
     return res.status(400).json({ error: "Invalid JSON body." });
   }
- 
+
   const validationError = validateBody(body);
   if (validationError) return res.status(400).json({ error: validationError });
- 
-  const { name, phone, service, date, timeIso } = body;
- 
+
+  const { name, phone, email, service, date, timeIso } = body;
+
   if (new Date(timeIso) < new Date()) {
     return res.status(400).json({ error: "Cannot book an appointment in the past." });
   }
- 
+
   try {
     const auth = getAuthClient();
- 
+
     const free = await isSlotStillFree(auth, timeIso);
     if (!free) {
       return res.status(409).json({
         error: "This time slot was just booked by someone else. Please choose a different time.",
       });
     }
- 
-    const createdEvent = await createCalendarEvent(auth, { name, phone, service, timeIso });
- 
+
+    // Create calendar event
+    const createdEvent = await createCalendarEvent(auth, { name, phone, email, service, timeIso });
+
+    // Send confirmation email (non-blocking — booking succeeds even if email fails)
+    try {
+      await sendConfirmationEmail({ name, phone, email, service, timeIso });
+    } catch (emailErr) {
+      console.error("[book] Email send failed (booking still created):", emailErr.message);
+    }
+
     return res.status(201).json({
       success: true,
       message: "Appointment booked successfully!",
       eventId: createdEvent.id,
-      appointmentDetails: { name, phone, service, date, timeIso },
+      appointmentDetails: { name, phone, email, service, date, timeIso },
     });
   } catch (err) {
     console.error("[book] Google Calendar error:", {
