@@ -1,11 +1,7 @@
 {
   "version": 2,
   "functions": {
-    "api/slots.js": {
-      "memory": 256,
-      "maxDuration": 10
-    },
-    "api/book.js": {
+    "api/*.js": {
       "memory": 256,
       "maxDuration": 15
     }
@@ -19,9 +15,5 @@
         { "key": "Access-Control-Allow-Headers", "value": "Content-Type" }
       ]
     }
-  ],
-  "routes": [
-    { "src": "/api/slots", "dest": "/api/slots.js" },
-    { "src": "/api/book",  "dest": "/api/book.js" }
   ]
 }
