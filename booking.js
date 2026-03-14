@@ -26,7 +26,7 @@
   ];
 
   // ─── DOM refs (populated after DOMContentLoaded) ──────────────────────────
-  let form, nameInput, phoneInput, serviceSelect, dateInput, timeSelect;
+  let form, nameInput, phoneInput, emailInput, serviceSelect, dateInput, timeSelect;
   let timeWrapper, slotsLoader, submitBtn, feedbackEl;
 
   // ─── Init ─────────────────────────────────────────────────────────────────
@@ -36,6 +36,7 @@
 
     nameInput    = document.getElementById("b-name");
     phoneInput   = document.getElementById("b-phone");
+    emailInput   = document.getElementById("b-email");
     serviceSelect= document.getElementById("b-service");
     dateInput    = document.getElementById("b-date");
     timeSelect   = document.getElementById("b-time");
@@ -212,6 +213,7 @@
     const payload = {
       name: nameInput.value.trim(),
       phone: phoneInput.value.trim(),
+      email: emailInput.value.trim(),
       service: serviceSelect.value,
       date: dateInput.value,
       timeIso: timeSelect.value,
@@ -262,6 +264,12 @@
     if (!phone || phone.replace(/\s/g, "").length < 10) {
       showError("Please enter a valid phone number.");
       phoneInput.focus();
+      return false;
+    }
+     const email = emailInput.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError("Please enter a valid email address.");
+      emailInput.focus();
       return false;
     }
     if (!serviceSelect.value) {
