@@ -7,7 +7,6 @@
     "node": ">=18.x"
   },
   "dependencies": {
-    "@azure/identity": "^4.4.1",
-    "@microsoft/microsoft-graph-client": "^3.0.7"
+    "googleapis": "^144.0.0"
   }
 }
