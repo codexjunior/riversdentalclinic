@@ -147,7 +147,7 @@ module.exports = async function handler(req, res) {
       appointmentDetails: { name, email, service, date, timeIso },
     });
   } catch (err) {
-    console.error("[book] Google Calendar error:", err.message || err);
+    console.error("[book] Google Calendar error:", { message: err.message, code: err.code, status: err.status, errors: err.errors, response: err?.response?.data });
     return res.status(500).json({
       error: "Failed to create the appointment. Please call us directly on 0302 448742.",
     });
