@@ -10,7 +10,7 @@
 const { google } = require("googleapis");
 
 const TIMEZONE = "Africa/Accra";
-const SLOT_DURATION_MINS = 30;
+const SLOT_DURATION_MINS = 60;
 
 const SERVICES = [
   "Dental Checkup",
