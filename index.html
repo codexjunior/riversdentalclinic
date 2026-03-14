@@ -159,8 +159,8 @@ section{padding:6rem 2rem}
 .appt-section .section-title{color:white;text-align:center;margin:0 auto 1rem}
 .appt-section .section-sub{color:rgba(255,255,255,0.7);margin:0 auto 2.5rem;text-align:center}
 .appt-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-.btn-white{background:white;color:var(--blue);padding:1rem 2.5rem;border-radius:100px;font-weight:700;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s,box-shadow 0.2s}
-.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+.btn-white{background:white;color:var(--blue);padding:1rem 2.5rem;border-radius:100px;font-weight:700;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s; border: none;}
+.btn-white:hover{transform:translateY(-3px)}
 .btn-outline-white{background:transparent;color:white;padding:1rem 2.5rem;border-radius:100px;font-weight:600;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;border:2px solid rgba(255,255,255,0.4);transition:all 0.2s}
 .btn-outline-white:hover{background:rgba(255,255,255,0.1);border-color:white}
 
@@ -175,7 +175,7 @@ section{padding:6rem 2rem}
 footer{background:var(--text);padding:3.5rem 2rem 2rem}
 .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
 .footer-brand{display:inline-grid;align-self:center}
-.footer-logo-img{width:90px;height:90px;object-fit:cover}
+.footer-logo-img{width:90px;height:90px;object-fit:cover} 
 .footer-brand-name{font-family:'Libre Baskerville',serif; font-size:1.4rem;font-weight:700;color:white}
 .footer-desc{font-size:0.8rem;line-height:1.9;color:rgba(255,255,255,0.5);max-width:260px}
 .footer-col h4{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:1rem}
@@ -265,7 +265,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
       <li><a href="#services">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#hours">Hours</a></li>
-      <li><a href="tel:0302448742" class="nav-phone"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> 030 244 8742</a></li>
+      <li><a href="tel:0302448742" class="nav-phone"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> 0302 448742</a></li>
       <li><a href="#appointment" class="nav-cta">Book Appointment</a></li>
     </ul>
     <div class="hamburger" onclick="toggleMenu()">
@@ -279,7 +279,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
   <a href="#services" onclick="toggleMenu()">Services</a>
   <a href="#gallery" onclick="toggleMenu()">Gallery</a>
   <a href="#hours" onclick="toggleMenu()">Hours & Location</a>
-  <a href="tel:0302448742"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call: 030 244 8742</a>
+  <a href="tel:0302448742"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call: 0302 448742</a>
   <a href="#appointment" onclick="toggleMenu()" style="background:var(--teal);color:white;border-radius:8px;padding:0.75rem 1rem;text-align:center;border:none;font-weight:600">Book Appointment</a>
 </div>
 
@@ -518,7 +518,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
             </div>
             <div style="display:flex;gap:0.75rem;align-items:center">
               <span style="font-size:1rem"><svg class="icon-svgs"><use href="#icon-telephone"/></svg></span>
-              <a href="tel:0302448742" style="font-size:0.85rem;font-weight:600;color:var(--teal);text-decoration:none">030 244 8742</a>
+              <a href="tel:0302448742" style="font-size:0.85rem;font-weight:600;color:var(--teal);text-decoration:none">0302 448742</a>
             </div>
           </div>
         </div>
@@ -540,13 +540,154 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
   <div class="container" style="max-width:700px">
     <span class="section-tag">Book Today</span>
     <h2 class="section-title">Ready for a Healthier<br><em>Smile?</em></h2>
-    <p class="section-sub">Appointments are recommended so we can give you the full time and attention you deserve. Call us or send a message on WhatsApp.</p>
+    <p class="section-sub">Appointments are recommended so we can give you the full time and attention you deserve. Book online instantly, or reach us by phone or WhatsApp.</p>
     <div class="appt-btns">
-      <a href="tel:0302448742" class="btn-white"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call 030 244 8742</a>
+      <button class="btn-white" id="openBookingModal"><svg class="icon-svgs"><use href="#icon-calendar"/></svg> Book Appointment</button>
+      <a href="tel:0302448742" class="btn-outline-white"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call 0302 448742</a>
       <a href="https://wa.me/233269420123?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Rivers%20Dental%20Clinic." target="_blank" class="btn-outline-white"><svg class="icon-svgs"><use href="#icon-whatsapp"/></svg> WhatsApp Us</a>
     </div>
   </div>
 </section>
+
+<!-- ── BOOKING MODAL ──────────────────────────────────────────────────────── -->
+<div id="bookingModal" class="bm-overlay" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+  <div class="bm-panel">
+
+    <!-- Header -->
+    <div class="bm-header">
+      <div>
+        <p class="bm-eyebrow">Rivers Dental Clinic</p>
+        <h2 class="bm-title" id="bm-title">Book an Appointment</h2>
+      </div>
+      <button class="bm-close" id="closeBookingModal" aria-label="Close booking form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Feedback banner -->
+    <div id="b-feedback" class="b-feedback" style="display:none"></div>
+
+    <!-- Form -->
+    <form id="bookingForm" novalidate autocomplete="off">
+
+      <!-- Row 1: Name + Email -->
+      <div class="b-row">
+        <div class="b-field">
+          <label class="b-label" for="b-name">Full Name <span class="b-req">*</span></label>
+          <input class="b-input" type="text" id="b-name" name="name" placeholder="e.g. Kofi Mensah" required minlength="2">
+        </div>
+        <div class="b-field">
+          <label class="b-label" for="b-email">Email Address <span class="b-req">*</span></label>
+          <input class="b-input" type="email" id="b-email" name="email" placeholder="kofi@example.com" required>
+        </div>
+      </div>
+
+      <!-- Row 2: Service -->
+      <div class="b-field">
+        <label class="b-label" for="b-service">Service <span class="b-req">*</span></label>
+        <select class="b-input b-select" id="b-service" name="service" required>
+          <option value="">— Choose a service —</option>
+        </select>
+      </div>
+
+      <!-- Row 3: Date + Time -->
+      <div class="b-row">
+        <div class="b-field">
+          <label class="b-label" for="b-date">Appointment Date <span class="b-req">*</span></label>
+          <input class="b-input" type="date" id="b-date" name="date" required>
+        </div>
+        <div class="b-field" id="b-time-wrapper">
+          <label class="b-label" for="b-time">
+            Available Time <span class="b-req">*</span>
+            <span id="b-slots-loader" class="b-spinner" style="display:none" aria-label="Loading slots…"></span>
+          </label>
+          <select class="b-input b-select" id="b-time" name="time" required disabled>
+            <option value="">— Pick a date first —</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hours notice -->
+      <p class="b-hours-note">
+        <svg class="icon-svgs" style="vertical-align:-2px"><use href="#icon-calendar"/></svg>
+        Mon–Fri: 8:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM &nbsp;·&nbsp; Sun: Closed
+      </p>
+
+      <button type="submit" id="b-submit" class="b-submit-btn">
+        <svg class="icon-svgs"><use href="#icon-calendar"/></svg>
+        Confirm Appointment
+      </button>
+    </form>
+
+    <!-- Alt contact -->
+    <p class="b-alt-contact">Prefer to call?
+      <a href="tel:0302448742">0302 448742</a> &nbsp;·&nbsp;
+      <a href="https://wa.me/233269420123" target="_blank">WhatsApp Us</a>
+    </p>
+  </div>
+</div>
+
+<style>
+/* ── Modal overlay ────────────────────────────────────────────────────────── */
+.bm-overlay{position:fixed;inset:0;z-index:500;background:rgba(10,30,50,0.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:opacity 0.25s ease,visibility 0.25s ease}
+.bm-overlay.is-open{opacity:1;visibility:visible}
+.bm-panel{background:white;border-radius:24px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;padding:2.25rem;box-shadow:0 24px 80px rgba(10,30,50,0.3);transform:translateY(16px) scale(0.98);transition:transform 0.28s cubic-bezier(0.34,1.2,0.64,1)}
+.bm-overlay.is-open .bm-panel{transform:translateY(0) scale(1)}
+
+/* Header */
+.bm-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.75rem}
+.bm-eyebrow{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:0.3rem}
+.bm-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--blue);line-height:1.2}
+.bm-close{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--light-gray);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);flex-shrink:0;transition:background 0.2s,color 0.2s}
+.bm-close svg{width:16px;height:16px}
+.bm-close:hover{background:var(--blue);border-color:var(--blue);color:white}
+
+/* Form fields */
+.b-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.b-field{display:flex;flex-direction:column;margin-bottom:1.1rem}
+.b-label{font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+.b-req{color:var(--teal)}
+.b-input{background:var(--light-gray);border:1.5px solid var(--border);border-radius:10px;padding:0.72rem 0.9rem;font-size:0.88rem;color:var(--text);font-family:'Inter',sans-serif;transition:border-color 0.2s,background 0.2s;appearance:none;-webkit-appearance:none;outline:none}
+.b-input::placeholder{color:#b0bec8}
+.b-input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(0,169,165,0.1)}
+.b-input:disabled{opacity:0.5;cursor:not-allowed}
+.b-select{cursor:pointer}
+.b-select option:disabled{color:#b0bec8}
+.slot-unavailable{color:#b0bec8!important;font-style:italic}
+
+/* Spinner */
+.b-spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--border);border-top-color:var(--teal);border-radius:50%;animation:bspin 0.7s linear infinite;margin-left:5px;vertical-align:middle}
+@keyframes bspin{to{transform:rotate(360deg)}}
+
+/* Feedback */
+.b-feedback{padding:0.9rem 1.1rem;border-radius:10px;font-size:0.84rem;line-height:1.65;margin-bottom:1.25rem}
+.b-feedback--success{background:#e8fdf5;border:1px solid #6edbb8;color:#0d6b4a}
+.b-feedback--error{background:#fff2f2;border:1px solid #f5a0a0;color:#b91c1c}
+
+/* Hours note */
+.b-hours-note{font-size:0.74rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.65}
+
+/* Submit */
+.b-submit-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:0.5rem;background:var(--teal);color:white;padding:0.95rem 2rem;border-radius:100px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s,transform 0.2s}
+.b-submit-btn:hover{background:var(--blue);transform:translateY(-2px)}
+.b-submit-btn:disabled{opacity:0.55;cursor:not-allowed;transform:none!important}
+
+/* Alt contact */
+.b-alt-contact{font-size:0.78rem;color:var(--muted);text-align:center;margin-top:1.25rem}
+.b-alt-contact a{color:var(--teal);text-decoration:none;font-weight:600}
+.b-alt-contact a:hover{text-decoration:underline}
+
+/* Date picker icon fix */
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer}
+
+@media(max-width:580px){
+  .b-row{grid-template-columns:1fr}
+  .bm-panel{padding:1.5rem;border-radius:20px}
+  .bm-title{font-size:1.25rem}
+}
+</style>
 
 <!-- FOOTER -->
 <footer>
@@ -556,7 +697,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <img class="footer-logo-img" src="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png" alt="Rivers Dental Clinic">
         <span class="footer-brand-name">Rivers Dental Clinic</span>
       </div>
-      <p class="footer-desc">Gentle dental care for individuals and families. Where your comfort always comes first.</p>
+      <p class="footer-desc">Gentle dental care for individuals and families in Taifa, Accra. Where your comfort always comes first.</p>
     </div>
     <div class="footer-col">
       <h4>Quick Links</h4>
@@ -573,7 +714,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
       <ul>
         <li><svg class="icon-svgs"><use href="#icon-telephone"/></svg> <a href="tel:0302448742">030 244 8742</a></li>
         <li><svg class="icon-svgs"><use href="#icon-location"/></svg> <a href="https://maps.app.goo.gl/KM9bcfFeFxCbfNF3A" target="_blank">Opposite GOIL Filling Station</a></li>
-        <li><svg class="icon-svgs"><use href="#icon-email"/></svg> <a href="mailto:riversdentalghana@gmail.com" target="_blank">Send us an Email</a></li>
+        <li><svg class="icon-svgs"><use href="#icon-email"/></svg> <a href="/cdn-cgi/l/email-protection#e193889784939285848f95808d8689808f80a1868c80888dcf828e8c" target="_blank">Send us an Email</a></li>
         <li>Tantra Street, Taifa</li>
         <li>Accra, Ghana</li>
         <li style="margin-top:0.5rem;color:rgba(255,255,255,0.4);font-size:0.72rem">Mon–Fri: 8am–5pm</li>
@@ -593,7 +734,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
   <a href="tel:0302448742" class="sticky-btn sticky-call"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call Now</a>
 </div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 function toggleMenu(){
   document.getElementById('mobileMenu').classList.toggle('open');
 }
@@ -602,15 +743,5 @@ const obs = new IntersectionObserver(entries=>{
 },{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</body>
-
-</html>
-
-
-
-
-
-
-
-
+<script src="/booking.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle

@@ -1,0 +1,13 @@
+{
+  "name": "rivers-dental-booking",
+  "version": "1.0.0",
+  "description": "Serverless appointment booking backend for Rivers Dental Clinic",
+  "private": true,
+  "engines": {
+    "node": ">=18.x"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.4.1",
+    "@microsoft/microsoft-graph-client": "^3.0.7"
+  }
+}
