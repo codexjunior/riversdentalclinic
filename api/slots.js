@@ -156,7 +156,27 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({ slots });
   } catch (err) {
-    console.error("[slots] Graph API error:", err);
+    // Read the full error body if it's a ReadableStream
+    let errBody = err.body;
+    if (errBody && typeof errBody.getReader === "function") {
+      try {
+        const reader = errBody.getReader();
+        const chunks = [];
+        let done = false;
+        while (!done) {
+          const { value, done: d } = await reader.read();
+          if (value) chunks.push(new TextDecoder().decode(value));
+          done = d;
+        }
+        errBody = chunks.join("");
+      } catch (_) {}
+    }
+    console.error("[slots] Graph API error:", {
+      statusCode: err.statusCode,
+      code: err.code,
+      message: err.message,
+      body: errBody,
+    });
     return res.status(500).json({ error: "Failed to fetch calendar availability. Please try again." });
   }
 };
