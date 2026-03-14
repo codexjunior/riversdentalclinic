@@ -20,7 +20,7 @@ const SCHEDULE = {
 };
 
 const TIMEZONE = "Africa/Accra";
-const SLOT_DURATION_MINS = 30;
+const SLOT_DURATION_MINS = 60;
 
 // ─── Build Google auth client ─────────────────────────────────────────────────
 function getAuthClient() {
