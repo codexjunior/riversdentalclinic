@@ -10,11 +10,11 @@ const { google } = require("googleapis");
 
 // ─── Clinic schedule ──────────────────────────────────────────────────────────
 const SCHEDULE = {
-  1: { open: "08:00", close: "17:00" }, // Monday
-  2: { open: "08:00", close: "17:00" }, // Tuesday
-  3: { open: "08:00", close: "17:00" }, // Wednesday
-  4: { open: "08:00", close: "17:00" }, // Thursday
-  5: { open: "08:00", close: "17:00" }, // Friday
+  1: { open: "09:00", close: "17:00" }, // Monday
+  2: { open: "09:00", close: "17:00" }, // Tuesday
+  3: { open: "09:00", close: "17:00" }, // Wednesday
+  4: { open: "09:00", close: "17:00" }, // Thursday
+  5: { open: "09:00", close: "17:00" }, // Friday
   6: { open: "12:00", close: "16:00" }, // Saturday
   0: null,                               // Sunday – closed
 };
