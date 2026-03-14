@@ -156,7 +156,7 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso }) {
           <td style="padding:32px 40px 0">
             <p style="margin:0;font-size:15px;color:#1A2B3C;line-height:1.6">
               Hi <strong>${name}</strong>,<br>
-              Your appointment has been successfully booked. Here are your details:
+              Your appointment has been successfully booked. Here are your appointment details:
             </p>
           </td>
         </tr>
@@ -207,7 +207,7 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso }) {
                 <td style="padding:16px 20px">
                   <p style="margin:0;font-size:13px;color:#7A5C00;line-height:1.6">
                     <strong>Need to cancel or reschedule?</strong><br>
-                    Please call us at least 2 hours before your appointment:<br>
+                    Please call us on:<br>
                     <a href="tel:${CLINIC_PHONE.replace(/\s/g, "")}" style="color:#0A3A63;font-weight:700;text-decoration:none">📞 ${CLINIC_PHONE}</a>
                   </p>
                 </td>
