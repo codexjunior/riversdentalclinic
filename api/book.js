@@ -1,35 +1,17 @@
 /**
  * /api/book.js
- * Creates an Outlook calendar event for the requested appointment,
+ * Creates a Google Calendar event for the requested appointment,
  * after performing a server-side double-check that the slot is still free.
  *
  * POST body (JSON):
  *   { name, email, service, date, timeIso }
  */
 
-const { ClientSecretCredential } = require("@azure/identity");
-const { Client } = require("@microsoft/microsoft-graph-client");
-const {
-  TokenCredentialAuthenticationProvider,
-} = require("@microsoft/microsoft-graph-client/authProviders/azureTokenCredentials");
+const { google } = require("googleapis");
 
 const TIMEZONE = "Africa/Accra";
 const SLOT_DURATION_MINS = 30;
 
-// ─── Build Graph client ───────────────────────────────────────────────────────
-function getGraphClient() {
-  const credential = new ClientSecretCredential(
-    process.env.AZURE_TENANT_ID,
-    process.env.AZURE_CLIENT_ID,
-    process.env.AZURE_CLIENT_SECRET
-  );
-  const authProvider = new TokenCredentialAuthenticationProvider(credential, {
-    scopes: ["https://graph.microsoft.com/.default"],
-  });
-  return Client.initWithMiddleware({ authProvider });
-}
-
-// ─── Validate input ───────────────────────────────────────────────────────────
 const SERVICES = [
   "Dental Checkup",
   "Teeth Cleaning",
@@ -41,6 +23,16 @@ const SERVICES = [
   "Orthodontic Consultation",
 ];
 
+// ─── Build Google auth client ─────────────────────────────────────────────────
+function getAuthClient() {
+  const credentials = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+  return new google.auth.GoogleAuth({
+    credentials,
+    scopes: ["https://www.googleapis.com/auth/calendar.events"],
+  });
+}
+
+// ─── Validate input ───────────────────────────────────────────────────────────
 function validateBody(body) {
   const { name, email, service, date, timeIso } = body;
   if (!name || typeof name !== "string" || name.trim().length < 2)
@@ -56,85 +48,70 @@ function validateBody(body) {
   return null;
 }
 
-// ─── Server-side availability check ─────────────────────────────────────────
-async function isSlotStillFree(client, slotStartIso) {
+// ─── Server-side availability check ──────────────────────────────────────────
+async function isSlotStillFree(auth, slotStartIso) {
+  const calendar = google.calendar({ version: "v3", auth });
+
   const slotStart = new Date(slotStartIso);
   const slotEnd = new Date(slotStart.getTime() + SLOT_DURATION_MINS * 60 * 1000);
 
-  const startStr = slotStart.toISOString().replace(".000", "");
-  const endStr = slotEnd.toISOString().replace(".000", "");
+  const response = await calendar.freebusy.query({
+    requestBody: {
+      timeMin: slotStart.toISOString(),
+      timeMax: slotEnd.toISOString(),
+      timeZone: TIMEZONE,
+      items: [{ id: process.env.GOOGLE_CALENDAR_ID }],
+    },
+  });
 
-  const existing = await client
-    .api(
-      `/users/${process.env.OUTLOOK_USER_ID}/calendarView?startDateTime=${startStr}&endDateTime=${endStr}&$select=id`
-    )
-    .header("Prefer", `outlook.timezone="${TIMEZONE}"`)
-    .get();
-
-  return existing.value.length === 0;
+  const busy = response.data.calendars?.[process.env.GOOGLE_CALENDAR_ID]?.busy || [];
+  return busy.length === 0;
 }
 
-// ─── Format datetime for Graph API ───────────────────────────────────────────
-function toGraphDateTime(isoStr) {
-  // Graph expects "YYYY-MM-DDTHH:mm:ss" without Z, paired with a timeZone field
-  return isoStr.replace("Z", "").split(".")[0];
-}
+// ─── Create calendar event ────────────────────────────────────────────────────
+async function createCalendarEvent(auth, { name, email, service, timeIso }) {
+  const calendar = google.calendar({ version: "v3", auth });
 
-// ─── Create the calendar event ────────────────────────────────────────────────
-async function createCalendarEvent(client, { name, email, service, timeIso }) {
-  const startDT = new Date(timeIso);
-  const endDT = new Date(startDT.getTime() + SLOT_DURATION_MINS * 60 * 1000);
+  const startTime = new Date(timeIso);
+  const endTime = new Date(startTime.getTime() + SLOT_DURATION_MINS * 60 * 1000);
 
   const event = {
-    subject: `${service} — ${name}`,
-    body: {
-      contentType: "HTML",
-      content: `
-        <p><strong>Patient:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Service:</strong> ${service}</p>
-        <p><strong>Booked via:</strong> Rivers Dental Clinic website</p>
-      `,
-    },
+    summary: `${service} — ${name}`,
+    description: `Patient: ${name}\nEmail: ${email}\nService: ${service}\nBooked via: Rivers Dental Clinic website`,
+    location: "Rivers Dental Clinic, Tantra Street, Taifa, Accra",
     start: {
-      dateTime: toGraphDateTime(startDT.toISOString()),
+      dateTime: startTime.toISOString(),
       timeZone: TIMEZONE,
     },
     end: {
-      dateTime: toGraphDateTime(endDT.toISOString()),
+      dateTime: endTime.toISOString(),
       timeZone: TIMEZONE,
     },
-    attendees: [
-      {
-        emailAddress: { address: email, name },
-        type: "required",
-      },
-    ],
-    location: {
-      displayName: "Rivers Dental Clinic, Tantra Street, Taifa, Accra",
+    reminders: {
+      useDefault: false,
+      overrides: [
+        { method: "email", minutes: 60 },
+        { method: "popup", minutes: 30 },
+      ],
     },
-    isReminderOn: true,
-    reminderMinutesBeforeStart: 60,
   };
 
-  return client
-    .api(`/users/${process.env.OUTLOOK_USER_ID}/calendar/events`)
-    .post(event);
+  const response = await calendar.events.insert({
+    calendarId: process.env.GOOGLE_CALENDAR_ID,
+    requestBody: event,
+  });
+
+  return response.data;
 }
 
 // ─── Handler ──────────────────────────────────────────────────────────────────
 module.exports = async function handler(req, res) {
-  // CORS
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
-
-  // Parse body
   let body;
   try {
     body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
@@ -142,47 +119,35 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Invalid JSON body." });
   }
 
-  // Validate
   const validationError = validateBody(body);
-  if (validationError) {
-    return res.status(400).json({ error: validationError });
-  }
+  if (validationError) return res.status(400).json({ error: validationError });
 
   const { name, email, service, date, timeIso } = body;
 
-  // Reject past times
   if (new Date(timeIso) < new Date()) {
     return res.status(400).json({ error: "Cannot book an appointment in the past." });
   }
 
   try {
-    const client = getGraphClient();
+    const auth = getAuthClient();
 
-    // Double-check slot availability (race condition guard)
-    const free = await isSlotStillFree(client, timeIso);
+    const free = await isSlotStillFree(auth, timeIso);
     if (!free) {
       return res.status(409).json({
         error: "This time slot was just booked by someone else. Please choose a different time.",
       });
     }
 
-    // Create the event
-    const createdEvent = await createCalendarEvent(client, { name, email, service, timeIso });
+    const createdEvent = await createCalendarEvent(auth, { name, email, service, timeIso });
 
     return res.status(201).json({
       success: true,
       message: "Appointment booked successfully!",
       eventId: createdEvent.id,
-      appointmentDetails: {
-        name,
-        email,
-        service,
-        date,
-        timeIso,
-      },
+      appointmentDetails: { name, email, service, date, timeIso },
     });
   } catch (err) {
-    console.error("[book] Graph API error:", err);
+    console.error("[book] Google Calendar error:", err.message || err);
     return res.status(500).json({
       error: "Failed to create the appointment. Please call us directly on 0302 448742.",
     });
