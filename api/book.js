@@ -4,7 +4,7 @@
  * after performing a server-side double-check that the slot is still free.
  *
  * POST body (JSON):
- *   { name, email, service, date, timeIso }
+ *   { name, phone, service, date, timeIso }
  */
 
 const { google } = require("googleapis");
@@ -34,11 +34,11 @@ function getAuthClient() {
 
 // ─── Validate input ───────────────────────────────────────────────────────────
 function validateBody(body) {
-  const { name, email, service, date, timeIso } = body;
+  const { name, phone, service, date, timeIso } = body;
   if (!name || typeof name !== "string" || name.trim().length < 2)
     return "Full name is required.";
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    return "A valid email address is required.";
+  if (!phone || phone.replace(/\s/g, "").length < 10)
+    return "A valid phone number is required.";
   if (!service || !SERVICES.includes(service))
     return "Please select a valid service.";
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date))
@@ -69,15 +69,15 @@ async function isSlotStillFree(auth, slotStartIso) {
 }
 
 // ─── Create calendar event ────────────────────────────────────────────────────
-async function createCalendarEvent(auth, { name, email, service, timeIso }) {
+async function createCalendarEvent(auth, { name, phone, service, timeIso }) {
   const calendar = google.calendar({ version: "v3", auth });
-
+ 
   const startTime = new Date(timeIso);
   const endTime = new Date(startTime.getTime() + SLOT_DURATION_MINS * 60 * 1000);
-
+ 
   const event = {
     summary: `${service} — ${name}`,
-    description: `Patient: ${name}\nEmail: ${email}\nService: ${service}\nBooked via: Rivers Dental Clinic website`,
+    description: `Patient: ${name}\nPhone: ${phone}\nService: ${service}\nBooked via: Rivers Dental Clinic website`,
     location: "Rivers Dental Clinic, Tantra Street, Taifa, Accra",
     start: {
       dateTime: startTime.toISOString(),
@@ -95,12 +95,12 @@ async function createCalendarEvent(auth, { name, email, service, timeIso }) {
       ],
     },
   };
-
+ 
   const response = await calendar.events.insert({
     calendarId: process.env.GOOGLE_CALENDAR_ID,
     requestBody: event,
   });
-
+ 
   return response.data;
 }
 
@@ -111,40 +111,40 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-
+ 
   let body;
   try {
     body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
   } catch {
     return res.status(400).json({ error: "Invalid JSON body." });
   }
-
+ 
   const validationError = validateBody(body);
   if (validationError) return res.status(400).json({ error: validationError });
-
-  const { name, email, service, date, timeIso } = body;
-
+ 
+  const { name, phone, service, date, timeIso } = body;
+ 
   if (new Date(timeIso) < new Date()) {
     return res.status(400).json({ error: "Cannot book an appointment in the past." });
   }
-
+ 
   try {
     const auth = getAuthClient();
-
+ 
     const free = await isSlotStillFree(auth, timeIso);
     if (!free) {
       return res.status(409).json({
         error: "This time slot was just booked by someone else. Please choose a different time.",
       });
     }
-
-    const createdEvent = await createCalendarEvent(auth, { name, email, service, timeIso });
-
+ 
+    const createdEvent = await createCalendarEvent(auth, { name, phone, service, timeIso });
+ 
     return res.status(201).json({
       success: true,
       message: "Appointment booked successfully!",
       eventId: createdEvent.id,
-      appointmentDetails: { name, email, service, date, timeIso },
+      appointmentDetails: { name, phone, service, date, timeIso },
     });
   } catch (err) {
     console.error("[book] Google Calendar error:", {
