@@ -26,7 +26,7 @@
   ];
 
   // ─── DOM refs (populated after DOMContentLoaded) ──────────────────────────
-  let form, nameInput, emailInput, serviceSelect, dateInput, timeSelect;
+  let form, nameInput, phoneInput, serviceSelect, dateInput, timeSelect;
   let timeWrapper, slotsLoader, submitBtn, feedbackEl;
 
   // ─── Init ─────────────────────────────────────────────────────────────────
@@ -35,7 +35,7 @@
     if (!form) return;
 
     nameInput    = document.getElementById("b-name");
-    emailInput   = document.getElementById("b-email");
+    phoneInput   = document.getElementById("b-phone");
     serviceSelect= document.getElementById("b-service");
     dateInput    = document.getElementById("b-date");
     timeSelect   = document.getElementById("b-time");
@@ -211,7 +211,7 @@
 
     const payload = {
       name: nameInput.value.trim(),
-      email: emailInput.value.trim(),
+      phone: phoneInput.value.trim(),
       service: serviceSelect.value,
       date: dateInput.value,
       timeIso: timeSelect.value,
@@ -252,16 +252,16 @@
   // ─── Validation ───────────────────────────────────────────────────────────
   function validateForm() {
     const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
 
     if (!name || name.length < 2) {
       showError("Please enter your full name.");
       nameInput.focus();
       return false;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showError("Please enter a valid email address.");
-      emailInput.focus();
+    if (!phone || phone.replace(/\s/g, "").length < 10) {
+      showError("Please enter a valid phone number.");
+      phoneInput.focus();
       return false;
     }
     if (!serviceSelect.value) {
