@@ -137,7 +137,7 @@ function formatDateTime(timeIso) {
 }
 
 // ─── Send confirmation email via Gmail ────────────────────────────────────────
-async function sendConfirmationEmail({ name, phone, email, service, timeIso }) {
+async function sendConfirmationEmail({ name, phone, email, service, timeIso, cancelLink }) {
   const transporter = getMailTransporter();
   const { dateStr, timeStr } = formatDateTime(timeIso);
 
