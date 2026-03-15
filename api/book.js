@@ -90,8 +90,8 @@ async function createCalendarEvent(auth, { name, phone, email, service, timeIso 
   const endTime = new Date(startTime.getTime() + SLOT_DURATION_MINS * 60 * 1000);
 
   const event = {
-    summary: `${service} — ${name}`,
-    description: `Patient: ${name}\nPhone: ${phone}\nEmail: ${email}\nService: ${service}\nBooked via: Rivers Dental Clinic website`,
+    summary: `${name} — ${service}`,
+    description: `Patient: ${name}\nService: ${service}\nEmail: ${email}\nPhone: ${phone}\nBooked via: Rivers Dental Clinic website`,
     location: CLINIC_ADDRESS,
     start: { dateTime: startTime.toISOString(), timeZone: TIMEZONE },
     end: { dateTime: endTime.toISOString(), timeZone: TIMEZONE },
