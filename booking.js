@@ -181,12 +181,12 @@
     const available = slots.filter((s) => s.available);
  
     if (slots.length === 0) {
-      showTimeMessage("📅 No appointment slots available for this day.");
+      showTimeMessage("No appointment slots available for this day.");
       return;
     }
  
     if (available.length === 0) {
-      showTimeMessage("📅 This day is fully booked — please select another date.");
+      showTimeMessage("This day is fully booked — please select another date.");
       return;
     }
  
