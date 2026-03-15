@@ -8,12 +8,23 @@
 
 const { google } = require("googleapis");
 const nodemailer = require("nodemailer");
+const crypto = require("crypto");
 
 const TIMEZONE = "Africa/Accra";
 const SLOT_DURATION_MINS = 60;
 const CLINIC_PHONE = "0302 448742";
 const CLINIC_NAME = "Rivers Dental Clinic";
 const CLINIC_ADDRESS = "Tantra Street, Taifa, Accra (Opposite GOIL Filling Station)";
+
+// ─── Generate signed cancel link ──────────────────────────────────────────────
+function generateCancelLink(eventId) {
+  const sig = crypto
+    .createHmac("sha256", process.env.CANCEL_SECRET)
+    .update(eventId)
+    .digest("hex");
+  const base = process.env.SITE_URL || "https://riversdentalclinic.vercel.app";
+  return `${base}/api/cancel?eventId=${eventId}&sig=${sig}`;
+}
 
 const SERVICES = [
   "Dental Checkup",
@@ -199,17 +210,26 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso }) {
           </td>
         </tr>
 
-        <!-- Cancellation notice -->
+<!-- Cancellation button -->
         <tr>
           <td style="padding:0 40px 24px">
             <table width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8E6;border-radius:12px;border:1px solid #F5C842">
               <tr>
                 <td style="padding:16px 20px">
-                  <p style="margin:0;font-size:13px;color:#7A5C00;line-height:1.6">
+                  <p style="margin:0 0 12px;font-size:13px;color:#7A5C00;line-height:1.6">
                     <strong>Need to cancel or reschedule?</strong><br>
-                    Please call us on:<br>
-                    <a href="tel:${CLINIC_PHONE.replace(/\s/g, "")}" style="color:#0A3A63;font-weight:700;text-decoration:none">📞 ${CLINIC_PHONE}</a>
+                    Cancel your appointment below, or call us directly.
                   </p>
+                  <table cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td style="border-radius:100px;background:#0A3A63">
+                        <a href="${cancelLink}" style="display:inline-block;padding:10px 24px;font-size:13px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:100px">Cancel My Appointment</a>
+                      </td>
+                      <td style="padding-left:16px">
+                        <a href="tel:${CLINIC_PHONE.replace(/\s/g, "")}" style="font-size:13px;color:#0A3A63;font-weight:600;text-decoration:none">📞 ${CLINIC_PHONE}</a>
+                      </td>
+                    </tr>
+                  </table>
                 </td>
               </tr>
             </table>
@@ -271,13 +291,16 @@ module.exports = async function handler(req, res) {
     // Create calendar event
     const createdEvent = await createCalendarEvent(auth, { name, phone, email, service, timeIso });
 
+    // Generate signed cancellation link
+    const cancelLink = generateCancelLink(createdEvent.id);
+ 
     // Send confirmation email (non-blocking — booking succeeds even if email fails)
     try {
-      await sendConfirmationEmail({ name, phone, email, service, timeIso });
+      await sendConfirmationEmail({ name, phone, email, service, timeIso, cancelLink });
     } catch (emailErr) {
       console.error("[book] Email send failed (booking still created):", emailErr.message);
-    }
-
+    }  
+    
     return res.status(201).json({
       success: true,
       message: "Appointment booked successfully!",
