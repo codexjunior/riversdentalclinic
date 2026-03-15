@@ -154,52 +154,41 @@
     }
   }
 
-  // ─── Time slot helpers ────────────────────────────────────────────────────
+ // ─── Time slot helpers ────────────────────────────────────────────────────
   function clearTimeSlots() {
     timeSelect.innerHTML = '<option value="">— Select a time —</option>';
     timeSelect.disabled = true;
   }
-
+ 
   function showTimeMessage(msg) {
-    clearTimeSlots();
+    timeSelect.innerHTML = "";
     const opt = document.createElement("option");
     opt.value = "";
     opt.textContent = msg;
     opt.disabled = true;
+    opt.selected = true;
     timeSelect.appendChild(opt);
     timeSelect.disabled = true;
   }
-
+ 
   function showSlotsLoader(show) {
     if (slotsLoader) slotsLoader.style.display = show ? "inline-block" : "none";
   }
-
+ 
   function populateTimeSlots(slots) {
     clearTimeSlots();
-
+ 
     const available = slots.filter((s) => s.available);
-
+ 
     if (slots.length === 0) {
-      showTimeMessage("No appointment slots available for this day.");
+      showTimeMessage("📅 No appointment slots available for this day.");
       return;
     }
-
+ 
     if (available.length === 0) {
-      showTimeMessage("All slots are fully booked for this day.");
+      showTimeMessage("📅 This day is fully booked — please select another date.");
       return;
     }
-
-    slots.forEach((slot) => {
-      const opt = document.createElement("option");
-      opt.value = slot.iso;
-      opt.textContent = slot.available ? slot.label : `${slot.label} — Booked`;
-      opt.disabled = !slot.available;
-      if (!slot.available) opt.classList.add("slot-unavailable");
-      timeSelect.appendChild(opt);
-    });
-
-    timeSelect.disabled = false;
-  }
 
   // ─── Form submission ──────────────────────────────────────────────────────
   async function onSubmit(e) {
