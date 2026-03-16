@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services — Rivers Dental Clinic</title>
+<meta name="description" content="Explore the full range of dental services at Rivers Dental Clinic, Taifa, Accra. From routine checkups to root canal treatment.">
+<link rel="icon" type="image/png" href="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0A3A63;--sky:#4DA6FF;--teal:#00A9A5;--teal-light:#E6F7F7;
+  --white:#FFFFFF;--off-white:#F8FCFC;--light-gray:#F2F6F9;
+  --muted:#6B7A8D;--border:#D8E8F0;--text:#1A2B3C}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none}
+.nav-logo-img{width:44px;height:44px;object-fit:contain}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1.1}
+.nav-brand-name{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;color:var(--blue)}
+.nav-brand-sub{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:1.5rem}
+.nav-back{font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}
+.nav-back:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:white;padding:0.6rem 1.4rem;border-radius:100px;font-weight:600;font-size:0.82rem;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--blue)}
+
+/* ── PAGE HERO ── */
+.page-hero{margin-top:72px;background:linear-gradient(135deg,var(--blue) 0%,#0d5295 100%);padding:3.5rem 2rem}
+.page-hero-inner{max-width:1200px;margin:0 auto}
+.page-crumb{font-size:0.7rem;color:rgba(255,255,255,0.45);margin-bottom:0.75rem}
+.page-crumb a{color:rgba(255,255,255,0.45);text-decoration:none}
+.page-crumb a:hover{color:white}
+.page-tag{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);font-weight:600;display:block;margin-bottom:0.6rem}
+.page-hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:white;font-weight:700;line-height:1.15;margin-bottom:0.75rem}
+.page-hero p{color:rgba(255,255,255,0.7);font-size:0.92rem;max-width:540px;line-height:1.75}
+
+/* ── LAYOUT ── */
+.services-layout{max-width:1000px;margin:0 auto;padding:3rem 2rem}
+
+/* ── SERVICE DROPDOWN ── */
+.service-dropdown-wrap{margin-bottom:2rem}
+.service-dropdown-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.5rem;display:block}
+.service-dropdown{width:100%;padding:0.85rem 1rem;border:1.5px solid var(--border);border-radius:12px;font-size:0.92rem;font-family:'Inter',sans-serif;color:var(--text);background:white;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath fill='%236B7A8D' d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;transition:border-color 0.2s,box-shadow 0.2s}
+.service-dropdown:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,169,165,0.1)}
+
+/* ── SERVICE PANEL ── */
+.service-panel{display:none;animation:fadeIn 0.25s ease}
+.service-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.service-image{width:100%;height:320px;object-fit:cover;border-radius:20px;display:block;margin-bottom:2rem}
+.service-tag-sm{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:0.5rem}
+.service-panel h1{font-family:'Libre Baskerville',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--blue);font-weight:700;line-height:1.2;margin-bottom:0.75rem}
+.service-tagline{font-size:0.95rem;color:var(--muted);line-height:1.75;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.service-intro{font-size:0.92rem;line-height:1.9;color:#3a4a5c;padding-left:1.1rem;border-left:3px solid var(--teal);margin-bottom:2.5rem}
+
+.prose-section{margin-bottom:2rem}
+.prose-section h2{font-family:'Libre Baskerville',serif;font-size:1.15rem;color:var(--blue);margin-bottom:0.6rem;font-weight:700}
+.prose-section p{font-size:0.88rem;line-height:1.9;color:#3a4a5c}
+
+/* FAQs */
+.faq-heading{font-family:'Libre Baskerville',serif;font-size:1.3rem;color:var(--blue);font-weight:700;margin:2.5rem 0 1rem;padding-top:2rem;border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;padding:1rem 0;text-align:left;font-size:0.88rem;font-weight:600;color:var(--blue);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Inter',sans-serif}
+.faq-icon{font-size:1.1rem;color:var(--teal);flex-shrink:0;transition:transform 0.25s;line-height:1}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.faq-a p{font-size:0.85rem;line-height:1.8;color:var(--muted);padding-bottom:1rem}
+.faq-item.open .faq-a{max-height:200px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* Book CTA strip */
+.panel-cta{margin-top:2.5rem;background:linear-gradient(135deg,var(--blue),#0d5295);border-radius:16px;padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.panel-cta h3{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:white;margin-bottom:0.25rem}
+.panel-cta p{font-size:0.8rem;color:rgba(255,255,255,0.65)}
+.btn-white{background:white;color:var(--blue);padding:0.85rem 2rem;border-radius:100px;font-weight:700;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s;border:none;cursor:pointer;white-space:nowrap}
+.btn-white:hover{transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{background:var(--text);padding:2rem;text-align:center;margin-top:4rem}
+footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
+
+/* ── MOBILE ── */
+@media(max-width:860px){
+  .services-layout{padding:2rem 1.5rem}
+  .service-image{height:220px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <img class="nav-logo-img" src="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png" alt="Rivers Dental Clinic">
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Rivers Dental Clinic</span>
+        <span class="nav-brand-sub">Gentle Care You Can Trust</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-back">← Back to Home</a>
+      <a href="javascript:void(0)" class="nav-cta open-booking-modal">Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-crumb"><a href="/">Home</a> › Services</p>
+    <span class="page-tag">What We Offer</span>
+    <h1>Our Dental <em style="font-style:italic;color:#7ee8e6">Services</em></h1>
+    <p>From routine checkups to specialist treatments.mSelect a service to learn more.</p>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="services-layout">
+
+  <!-- SERVICE DROPDOWN -->
+  <div class="service-dropdown-wrap">
+    <span class="service-dropdown-label">Select a Service</span>
+    <select class="service-dropdown" id="serviceDropdown">
+      <option value="dental-checkup">Dental Checkup</option>
+      <option value="teeth-cleaning">Teeth Cleaning</option>
+      <option value="dental-filling">Dental Filling</option>
+      <option value="tooth-extraction">Tooth Extraction</option>
+      <option value="dental-consultation">Dental Consultation</option>
+      <option value="teeth-whitening">Teeth Whitening</option>
+      <option value="root-canal">Root Canal Treatment</option>
+      <option value="orthodontic-consultation">Orthodontic Consultation</option>
+    </select>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <main id="serviceContent">
+
+    <!-- ═══ DENTAL CHECKUP ═══ -->
+    <div class="service-panel active" id="panel-dental-checkup">
+      <img class="service-image" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&auto=format&fit=crop&q=80" alt="Dental Checkup" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Preventive Care</p>
+      <h1>Dental Checkup</h1>
+      <p class="service-tagline">Prevention is the best medicine — stay ahead of problems with a routine exam.</p>
+      <p class="service-intro">A dental checkup is the foundation of good oral health. At Rivers Dental Clinic, we recommend every patient visits at least once every six months. Regular checkups allow us to detect issues early — before they become painful or expensive — and keep your teeth and gums in the best possible condition.</p>
+
+      <div class="prose-section">
+        <h2>What Happens During a Checkup?</h2>
+        <p>Your visit begins with a brief conversation about your oral health history and any current concerns. We then carry out a thorough visual examination of your teeth, gums, tongue, and jaw — looking for early signs of decay, gum disease, and other abnormalities. Where needed, X-rays reveal problems hidden beneath the surface.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Professional Cleaning Included</h2>
+        <p>Most checkup appointments include a professional clean. Our hygienist removes plaque and tartar that regular brushing cannot reach, then polishes your teeth to remove surface stains and leave your mouth feeling fresh.</p>
+      </div>
+      <div class="prose-section">
+        <h2>How Often Should You Come In?</h2>
+        <p>For most patients, we recommend a checkup every six months. Patients with a history of gum disease or other risk factors may need more frequent visits. We will advise you on the right schedule after your exam.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Does a dental checkup hurt?<span class="faq-icon">+</span></button><div class="faq-a"><p>A routine checkup is generally painless. If you feel any sensitivity during the cleaning or examination, let us know and we will adjust our approach.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Do I need X-rays every visit?<span class="faq-icon">+</span></button><div class="faq-a"><p>Not necessarily. X-rays are taken based on your oral health history and what we observe during the exam — not every single visit.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >What if the dentist finds a problem?<span class="faq-icon">+</span></button><div class="faq-a"><p>We will explain exactly what we found, what it means, and your options. You will never be rushed into treatment.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Ready to book a checkup?</h3><p>Appointments available Mon–Fri 9am–5pm · Sat 12pm–4pm</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ TEETH CLEANING ═══ -->
+    <div class="service-panel" id="panel-teeth-cleaning">
+      <img class="service-image" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&auto=format&fit=crop&q=80" alt="Teeth Cleaning" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Hygiene</p>
+      <h1>Professional Teeth Cleaning</h1>
+      <p class="service-tagline">Go beyond what brushing alone can achieve — a clean mouth is a healthy mouth.</p>
+      <p class="service-intro">No matter how diligently you brush and floss, there are areas of the mouth that are simply difficult to clean at home. Professional teeth cleaning at Rivers Dental Clinic removes the buildup that accumulates over time, helping to prevent gum disease, cavities, and bad breath.</p>
+
+      <div class="prose-section">
+        <h2>Scaling and Polishing</h2>
+        <p>Cleaning involves two key stages. Scaling uses specialist instruments to remove hardened tartar (calculus) from the tooth surfaces and along the gumline. Polishing then smooths and shines the enamel, removing surface stains and leaving your teeth noticeably cleaner.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Why Regular Cleaning Matters</h2>
+        <p>Tartar buildup is one of the leading causes of gum disease. Left untreated, gum disease can cause gum recession, bone loss, and eventually tooth loss. Regular professional cleaning breaks this cycle. It also reduces bad breath caused by bacterial buildup that brushing alone cannot fully address.</p>
+      </div>
+      <div class="prose-section">
+        <h2>How Often Should You Have a Clean?</h2>
+        <p>We typically recommend a professional clean every six months alongside your routine checkup. Patients with a history of gum disease may benefit from more frequent cleaning every three to four months.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Is teeth cleaning painful?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most patients find professional cleaning comfortable. Some sensitivity is normal, especially around areas with heavy tartar buildup. Let your hygienist know if anything is uncomfortable.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Will cleaning whiten my teeth?<span class="faq-icon">+</span></button><div class="faq-a"><p>Cleaning removes surface stains and makes your teeth brighter, but it is not the same as whitening treatment. Ask us about our teeth whitening service for a more noticeable change.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Can I eat after a cleaning?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes, you can eat normally after a professional clean. If fluoride treatment was applied, we may advise waiting 30 minutes before eating or drinking.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Book a professional clean</h3><p>Keep your gums healthy and your smile fresh</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ DENTAL FILLING ═══ -->
+    <div class="service-panel" id="panel-dental-filling">
+      <img class="service-image" src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1200&auto=format&fit=crop&q=80" alt="Dental Filling" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Restorative</p>
+      <h1>Dental Filling</h1>
+      <p class="service-tagline">Treat cavities early, protect your tooth, and restore full function.</p>
+      <p class="service-intro">A dental filling is one of the most common dental procedures — a simple, effective way to treat tooth decay and restore a damaged tooth. At Rivers Dental Clinic, we approach every filling with precision and care, making the process as comfortable as possible.</p>
+
+      <div class="prose-section">
+        <h2>The Filling Procedure</h2>
+        <p>A local anaesthetic numbs the area completely before we begin. We then remove the decayed tissue, clean the cavity thoroughly, and apply the filling material in layers. It is shaped to match your natural bite and hardened on the spot. Most fillings are completed in a single visit.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Tooth-Coloured Composite Resin</h2>
+        <p>We use composite resin — a tooth-coloured material that blends naturally with your existing teeth. It bonds directly to your tooth, helping preserve more of your natural structure while giving a seamless, natural-looking result.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Aftercare</h2>
+        <p>Some sensitivity to hot and cold is normal for a few days after a filling and usually settles on its own. Maintain your regular brushing and flossing routine to keep the area clean and prevent new decay from forming around the filling.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Will getting a filling hurt?<span class="faq-icon">+</span></button><div class="faq-a"><p>The area is fully numbed before treatment. You will feel pressure but not pain. If you feel discomfort during the procedure, let us know immediately.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >How long does a filling last?<span class="faq-icon">+</span></button><div class="faq-a"><p>With good oral hygiene, composite fillings typically last 7–10 years or longer. Regular checkups allow us to monitor and replace them if needed.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >What happens if I ignore a cavity?<span class="faq-icon">+</span></button><div class="faq-a"><p>Untreated decay spreads deeper into the tooth and can eventually require root canal treatment or extraction. It is always better to address cavities early.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Treat a cavity today</h3><p>The sooner it is treated, the simpler and less costly the procedure</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ TOOTH EXTRACTION ═══ -->
+    <div class="service-panel" id="panel-tooth-extraction">
+      <img class="service-image" src="https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=1200&auto=format&fit=crop&q=80" alt="Tooth Extraction" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Oral Surgery</p>
+      <h1>Tooth Extraction</h1>
+      <p class="service-tagline">When removal is the kindest option — handled with care and compassion.</p>
+      <p class="service-intro">Our first priority is always to save a natural tooth wherever possible. However, there are situations where extraction is the safest course of action. When that time comes, we ensure the procedure is as comfortable and stress-free as possible.</p>
+
+      <div class="prose-section">
+        <h2>When Is Extraction Necessary?</h2>
+        <p>Extraction may be recommended when a tooth is severely decayed beyond repair, when there is advanced gum disease causing bone loss, when a tooth is badly cracked or fractured, or when there is overcrowding before orthodontic treatment. We will always discuss all available options with you first.</p>
+      </div>
+      <div class="prose-section">
+        <h2>The Procedure</h2>
+        <p>A local anaesthetic fully numbs the tooth, gum, and surrounding bone before we begin. You will feel pressure and movement during the procedure, but not pain. For a straightforward extraction, the tooth is carefully loosened and removed — typically quicker than most patients expect.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Recovery and Aftercare</h2>
+        <p>You will be given a gauze pad to bite on to help a blood clot form. Bleeding usually settles within an hour or two. Most patients recover fully within a few days. Avoid smoking, drinking through straws, and vigorous rinsing during recovery, as these can disturb the healing clot.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Will tooth extraction be painful?<span class="faq-icon">+</span></button><div class="faq-a"><p>The area is fully numbed before the procedure. You may feel pressure but not pain. Post-procedure soreness is manageable with standard over-the-counter pain relief.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >How long does recovery take?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most patients feel back to normal within 3–5 days. The socket fully heals over several weeks. Stick to soft foods for the first 24–48 hours.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Can I replace the extracted tooth?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Options include dental implants, bridges, or partial dentures. We are happy to discuss the best replacement option for your situation.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Concerned about a tooth?</h3><p>Book a consultation and we will find the best path forward</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ DENTAL CONSULTATION ═══ -->
+    <div class="service-panel" id="panel-dental-consultation">
+      <img class="service-image" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&auto=format&fit=crop&q=80" alt="Dental Consultation" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Advisory</p>
+      <h1>Dental Consultation</h1>
+      <p class="service-tagline">Clear answers, honest advice, and a plan that works for you.</p>
+      <p class="service-intro">Not every dental visit needs to be about treatment. Sometimes you simply need time with a dentist who will listen, explain your options clearly, and help you make an informed decision about your oral health. That is exactly what our consultations are designed for.</p>
+
+      <div class="prose-section">
+        <h2>What We Cover</h2>
+        <p>During your consultation, we will review your dental history, listen to your concerns, and carry out a relevant examination. We will explain our findings in plain language — no confusing jargon — and walk you through any recommended options including what each involves, what it costs, and how long it takes.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Who Should Book a Consultation?</h2>
+        <p>A consultation is ideal if you are experiencing unexplained toothache or sensitivity, if you have noticed a change in your gums or a lump in your mouth, if you are considering cosmetic or orthodontic treatment, or if you are a new patient who wants a full picture of your dental health before committing to a care plan.</p>
+      </div>
+      <div class="prose-section">
+        <h2>No Pressure, Ever</h2>
+        <p>At the end of your consultation, you will have a clear picture of your oral health and, where needed, a proposed treatment plan. There is never any obligation to proceed with treatment on the same day. We respect your pace and your decisions.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Do I need a referral to book?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can book a consultation directly with us at any time — no referral is required.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >How long does a consultation take?<span class="faq-icon">+</span></button><div class="faq-a"><p>Typically 20 to 30 minutes, though this can vary depending on the complexity of your concerns.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Will I need treatment on the same day?<span class="faq-icon">+</span></button><div class="faq-a"><p>Not unless you want to and it is appropriate. A consultation is about information and planning, not immediate treatment.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Have a question or concern?</h3><p>Book a consultation and get the answers you need</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ TEETH WHITENING ═══ -->
+    <div class="service-panel" id="panel-teeth-whitening">
+      <img class="service-image" src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1200&auto=format&fit=crop&q=80" alt="Teeth Whitening" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Cosmetic</p>
+      <h1>Teeth Whitening</h1>
+      <p class="service-tagline">A brighter, more confident smile — safely and professionally done.</p>
+      <p class="service-intro">Teeth naturally darken over time due to aging, diet, and lifestyle habits. Professional teeth whitening is a safe, effective way to lighten the shade of your teeth and restore a brighter smile — with results that over-the-counter products simply cannot match.</p>
+
+      <div class="prose-section">
+        <h2>Why Choose Professional Whitening?</h2>
+        <p>Shop-bought kits use low concentrations of whitening agents and ill-fitting trays that can cause uneven results and gum irritation. Professional whitening uses higher-grade products applied by trained dental professionals — delivering faster, more even, and longer-lasting results with proper care taken to protect your gums and enamel throughout.</p>
+      </div>
+      <div class="prose-section">
+        <h2>What Causes Discolouration?</h2>
+        <p>The most common causes include regular consumption of tea, coffee, red wine, and dark foods, tobacco use, certain medications, and the natural aging process. Some types of discolouration respond better to whitening than others, which is why a brief assessment is recommended before starting treatment.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Maintaining Your Results</h2>
+        <p>Results can last anywhere from several months to a few years depending on your diet and oral hygiene. Limiting staining foods and drinks, not smoking, and maintaining regular brushing will help your results last as long as possible. Periodic touch-ups can also be arranged.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Is teeth whitening safe?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes, when performed by a trained dental professional. We protect your gums and monitor the process throughout to avoid sensitivity or enamel damage.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >How white will my teeth get?<span class="faq-icon">+</span></button><div class="faq-a"><p>Results vary depending on the natural shade of your teeth and type of discolouration. We will give you a realistic expectation during your initial assessment.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Will whitening work on crowns or veneers?<span class="faq-icon">+</span></button><div class="faq-a"><p>Whitening agents only affect natural tooth enamel and will not change the colour of crowns, veneers, or fillings. We will discuss this with you before starting treatment.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Ready for a brighter smile?</h3><p>Safe, professional whitening at Rivers Dental Clinic</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ ROOT CANAL ═══ -->
+    <div class="service-panel" id="panel-root-canal">
+      <img class="service-image" src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1200&auto=format&fit=crop&q=80" alt="Root Canal Treatment" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Endodontics</p>
+      <h1>Root Canal Treatment</h1>
+      <p class="service-tagline">Relieve the pain, save the tooth — root canal treatment is gentler than you think.</p>
+      <p class="service-intro">Root canal treatment has a reputation for being feared, but in reality it is no more uncomfortable than having a filling. At Rivers Dental Clinic, we approach every root canal procedure with care and patience, ensuring you feel as relaxed and pain-free as possible throughout.</p>
+
+      <div class="prose-section">
+        <h2>What Is Root Canal Treatment?</h2>
+        <p>Inside every tooth is soft tissue called the pulp, containing nerves and blood vessels. When the pulp becomes infected — due to deep decay, a cracked tooth, or repeated dental procedures — it can cause significant pain and, if untreated, lead to abscess or tooth loss. Root canal treatment removes the infected pulp, cleans the canals, and seals the tooth to prevent reinfection.</p>
+      </div>
+      <div class="prose-section">
+        <h2>The Procedure</h2>
+        <p>A local anaesthetic fully numbs the area before we begin. A small opening is made in the top of the tooth, and the infected pulp is carefully removed using fine instruments. The canals are cleaned, shaped, and disinfected, then filled with a biocompatible material. The tooth is sealed with a filling, and in most cases a crown is recommended afterwards to protect and strengthen it.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Recovery</h2>
+        <p>Mild soreness is normal for a few days after treatment and can be managed with over-the-counter pain relief. Most patients return to their normal routine the following day. With proper care and a protective crown, a treated tooth can last many years — often a lifetime.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >Is root canal treatment painful?<span class="faq-icon">+</span></button><div class="faq-a"><p>The procedure is performed under local anaesthetic so you should not feel pain during treatment. Any post-procedure discomfort is usually mild and manageable with standard pain relief.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >How many appointments will I need?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most root canals are completed in one or two appointments depending on the complexity and degree of infection.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Is it better to extract the tooth instead?<span class="faq-icon">+</span></button><div class="faq-a"><p>Preserving your natural tooth is almost always the better long-term outcome. A treated tooth is generally stronger and more functional than any replacement option.</p></div></div>
+
+      <div class="panel-cta"><div><h3>In pain? Don't wait.</h3><p>Book an appointment and we will assess and treat promptly</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+    <!-- ═══ ORTHODONTIC CONSULTATION ═══ -->
+    <div class="service-panel" id="panel-orthodontic-consultation">
+      <img class="service-image" src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=1200&auto=format&fit=crop&q=80" alt="Orthodontic Consultation" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <p class="service-tag-sm">Orthodontics</p>
+      <h1>Orthodontic Consultation</h1>
+      <p class="service-tagline">The first step to a straighter, healthier smile starts with a conversation.</p>
+      <p class="service-intro">Orthodontic treatment is about more than aesthetics — straight teeth are easier to clean, place less strain on the jaw, and significantly improve confidence. Our orthodontic consultations help you understand your options clearly before committing to any course of treatment.</p>
+
+      <div class="prose-section">
+        <h2>What We Assess</h2>
+        <p>We examine your teeth, bite, and jaw alignment to determine whether orthodontic treatment would be beneficial and, if so, which approach would suit you best. Common reasons include crowded or overlapping teeth, gaps between teeth, a misaligned bite (overbite, underbite, or crossbite), and teeth that have shifted after an extraction.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Suitable for All Ages</h2>
+        <p>Orthodontic treatment is effective for both children and adults. Starting treatment earlier tends to produce faster results, but it is never too late to benefit from straighter teeth. For children, an initial assessment around age 7 allows us to monitor development and plan ahead.</p>
+      </div>
+      <div class="prose-section">
+        <h2>Referral to a Specialist</h2>
+        <p>Depending on the complexity of your case, we may refer you to an orthodontist — a dentist with additional specialist training in tooth alignment and jaw correction. We will always explain why and help coordinate your care for a smooth transition.</p>
+      </div>
+
+      <p class="faq-heading">Frequently Asked Questions</p>
+      <div class="faq-item"><button class="faq-q" >At what age should children have an assessment?<span class="faq-icon">+</span></button><div class="faq-a"><p>Around age 7, when the first adult molars have emerged. Early assessment does not necessarily mean early treatment — it allows us to monitor development and plan ahead.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Is orthodontic treatment painful?<span class="faq-icon">+</span></button><div class="faq-a"><p>There is usually some initial pressure after fittings and adjustments, but this is temporary. Most patients adapt quickly within the first week.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >How long does treatment take?<span class="faq-icon">+</span></button><div class="faq-a"><p>Treatment duration typically ranges from 12 to 24 months depending on the severity of the case. We will give you a specific estimate after your assessment.</p></div></div>
+
+      <div class="panel-cta"><div><h3>Interested in straighter teeth?</h3><p>Book a consultation and explore your options</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <p>© 2025 Rivers Dental Clinic · Tantra Street, Taifa, Accra · All rights reserved · <a href="/" style="color:rgba(255,255,255,0.4);text-decoration:none">Back to Home</a></p>
+</footer>
+
+<!-- Calendar icon needed by booking form -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-calendar" viewBox="0 0 16 16">
+    <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+  </symbol>
+</svg>
+
+<!-- ── BOOKING MODAL ──────────────────────────────────────────────────────── -->
+<div id="bookingModal" class="bm-overlay" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+  <div class="bm-panel">
+    <div class="bm-header">
+      <div>
+        <p class="bm-eyebrow">Rivers Dental Clinic</p>
+        <h2 class="bm-title" id="bm-title">Book an Appointment</h2>
+      </div>
+      <button class="bm-close" id="closeBookingModal" aria-label="Close booking form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="b-feedback" class="b-feedback" style="display:none"></div>
+    <form id="bookingForm" novalidate autocomplete="off">
+      <div class="b-row">
+        <div class="b-field">
+          <label class="b-label" for="b-name">Full Name <span class="b-req">*</span></label>
+          <input class="b-input" type="text" id="b-name" name="name" placeholder="e.g. Kofi Mensah" required minlength="2">
+        </div>
+        <div class="b-field">
+          <label class="b-label" for="b-phone">Phone Number <span class="b-req">*</span></label>
+          <input class="b-input" type="tel" id="b-phone" name="phone" placeholder="e.g. 0244 123 456" required>
+        </div>
+      </div>
+      <div class="b-field">
+        <label class="b-label" for="b-email">Email Address <span class="b-req">*</span></label>
+        <input class="b-input" type="email" id="b-email" name="email" placeholder="kofi@example.com" required>
+        <span style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem">Your appointment confirmation will be sent here</span>
+      </div>
+      <div class="b-field">
+        <label class="b-label" for="b-service">Service <span class="b-req">*</span></label>
+        <select class="b-input b-select" id="b-service" name="service" required>
+          <option value="">— Choose a service —</option>
+        </select>
+      </div>
+      <div class="b-row">
+        <div class="b-field">
+          <label class="b-label" for="b-date">Appointment Date <span class="b-req">*</span></label>
+          <input class="b-input" type="date" id="b-date" name="date" required>
+        </div>
+        <div class="b-field" id="b-time-wrapper">
+          <label class="b-label" for="b-time">
+            Available Time <span class="b-req">*</span>
+            <span id="b-slots-loader" class="b-spinner" style="display:none" aria-label="Loading slots…"></span>
+          </label>
+          <select class="b-input b-select" id="b-time" name="time" required disabled>
+            <option value="">— Pick a date first —</option>
+          </select>
+        </div>
+      </div>
+      <p class="b-hours-note">
+        <svg style="width:14px;height:14px;fill:currentColor;vertical-align:-2px"><use href="#icon-calendar"/></svg>
+        Mon–Fri: 9:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM &nbsp;·&nbsp; Sun: Closed
+      </p>
+      <button type="submit" id="b-submit" class="b-submit-btn">
+        <svg style="width:14px;height:14px;fill:currentColor"><use href="#icon-calendar"/></svg>
+        Confirm Appointment
+      </button>
+    </form>
+    <p class="b-alt-contact">Prefer to call?
+      <a href="tel:0302448742">0302 448742</a> &nbsp;·&nbsp;
+      <a href="https://wa.me/233269420123" target="_blank">WhatsApp Us</a>
+    </p>
+  </div>
+</div>
+
+<style>
+.bm-overlay{position:fixed;inset:0;z-index:500;background:rgba(10,30,50,0.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:opacity 0.25s ease,visibility 0.25s ease}
+.bm-overlay.is-open{opacity:1;visibility:visible}
+.bm-panel{background:white;border-radius:24px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;padding:2.25rem;box-shadow:0 24px 80px rgba(10,30,50,0.3);transform:translateY(16px) scale(0.98);transition:transform 0.28s cubic-bezier(0.34,1.2,0.64,1)}
+.bm-overlay.is-open .bm-panel{transform:translateY(0) scale(1)}
+.bm-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.75rem}
+.bm-eyebrow{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:0.3rem}
+.bm-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--blue);line-height:1.2}
+.bm-close{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--light-gray);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);flex-shrink:0;transition:background 0.2s,color 0.2s}
+.bm-close svg{width:16px;height:16px}
+.bm-close:hover{background:var(--blue);border-color:var(--blue);color:white}
+.b-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.b-field{display:flex;flex-direction:column;margin-bottom:1.1rem}
+.b-label{font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+.b-req{color:var(--teal)}
+.b-input{background:var(--light-gray);border:1.5px solid var(--border);border-radius:10px;padding:0.72rem 0.9rem;font-size:0.88rem;color:var(--text);font-family:'Inter',sans-serif;transition:border-color 0.2s,background 0.2s;appearance:none;-webkit-appearance:none;outline:none}
+.b-input::placeholder{color:#b0bec8}
+.b-input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(0,169,165,0.1)}
+.b-input:disabled{opacity:0.5;cursor:not-allowed}
+.b-select{cursor:pointer}
+.b-select option:disabled{color:#b0bec8}
+.slot-unavailable{color:#b0bec8!important;font-style:italic}
+.b-spinner{display:inline-block;width:13px;height:13px;border:2px solid var(--border);border-top-color:var(--teal);border-radius:50%;animation:bspin 0.7s linear infinite;margin-left:5px;vertical-align:middle}
+@keyframes bspin{to{transform:rotate(360deg)}}
+.b-feedback{padding:0.9rem 1.1rem;border-radius:10px;font-size:0.84rem;line-height:1.65;margin-bottom:1.25rem}
+.b-feedback--success{background:#e8fdf5;border:1px solid #6edbb8;color:#0d6b4a}
+.b-feedback--error{background:#fff2f2;border:1px solid #f5a0a0;color:#b91c1c}
+.b-hours-note{font-size:0.74rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.65}
+.b-submit-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:0.5rem;background:var(--teal);color:white;padding:0.95rem 2rem;border-radius:100px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s,transform 0.2s}
+.b-submit-btn:hover{background:var(--blue);transform:translateY(-2px)}
+.b-submit-btn:disabled{opacity:0.55;cursor:not-allowed;transform:none!important}
+.b-alt-contact{font-size:0.78rem;color:var(--muted);text-align:center;margin-top:1.25rem}
+.b-alt-contact a{color:var(--teal);text-decoration:none;font-weight:600}
+.b-alt-contact a:hover{text-decoration:underline}
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer}
+@media(max-width:580px){.b-row{grid-template-columns:1fr}.bm-panel{padding:1.5rem;border-radius:20px}.bm-title{font-size:1.25rem}}
+</style>
+
+<script src="/booking.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  // Modal open / close
+  const modal = document.getElementById("bookingModal");
+  function openModal() { modal.classList.add("is-open"); document.body.style.overflow = "hidden"; }
+  function closeModal() { modal.classList.remove("is-open"); document.body.style.overflow = ""; }
+
+  document.querySelectorAll(".open-booking-modal").forEach(btn => btn.addEventListener("click", openModal));
+  document.getElementById("closeBookingModal").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+
+  // Service switching
+  function showService(id) {
+    document.querySelectorAll(".service-panel").forEach(p => p.classList.remove("active"));
+    const panel = document.getElementById("panel-" + id);
+    if (panel) panel.classList.add("active");
+    const dropdown = document.getElementById("serviceDropdown");
+    if (dropdown) dropdown.value = id;
+  }
+  document.getElementById("serviceDropdown").addEventListener("change", function() { showService(this.value); });
+
+  // FAQ toggle
+  document.querySelectorAll(".faq-q").forEach(btn => {
+    btn.addEventListener("click", function() { this.parentElement.classList.toggle("open"); });
+  });
+
+  // URL hash on load
+  const hash = window.location.hash.replace("#", "");
+  if (hash) showService(hash);
+});
+</script>
+</body>
+</html>
