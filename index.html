@@ -48,36 +48,35 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,
 .mobile-menu.open{display:flex}
 .mobile-menu a{color:var(--text);text-decoration:none;font-size:0.9rem;font-weight:500;padding:0.5rem 0;border-bottom:1px solid var(--border)}
 
-/* HERO */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6rem 2rem 4rem;max-width:1200px;margin:0 auto;gap:4rem}
+/* HERO — full width */
+.hero-fullwidth{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;margin-top:0}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{transform: scaleX(-1);opacity:0.8; width:100%;height:100%;object-fit:cover;display:block}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,58,99,0.88) 0%,rgba(10,58,99,0.65) 50%,rgba(10,58,99,0.25) 100%)}
+.hero-content{position:relative;z-index:1;padding:9rem 4rem 5rem;max-width:700px}
 .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--teal-light);border:1px solid rgba(0,169,165,0.25);color:var(--teal);font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.45rem 1rem;border-radius:100px;margin-bottom:1.5rem}
 .hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.15;color:var(--blue);margin-bottom:1.2rem;font-weight:700}
-.hero h1 em{font-style:italic;color:var(--teal)}
-.hero-sub{font-size:1rem;line-height:1.85;color:var(--muted);margin-bottom:2rem;max-width:420px}
+.hero-fullwidth h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.15;color:var(--white);margin-bottom:1.2rem;font-weight:700}
+.hero-fullwidth h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{font-size:1rem;line-height:1.85;color:var(--white);margin-bottom:2rem;max-width:420px}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
 .btn-primary{background:var(--teal);color:white;padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition: 0.2s,transform 0.2s;border:none;cursor:pointer}
 .btn-primary:hover{background:var(--blue);transform:translateY(-2px)}
-.btn-secondary{background:transparent;color:var(--blue);padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;border:2px solid var(--blue);transition:all 0.2s}
+.btn-secondary{background:white;color:var(--blue);padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.2s}
 .btn-secondary:hover{background:var(--blue);color:white}
 .hero-trust{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
 .hero-stars{display:flex;gap:3px}
 .hero-stars span{color:#F5C842;font-size:1rem}
-.hero-trust-text{font-size:0.8rem;color:var(--muted)}
-.hero-trust-text strong{color:var(--blue)}
-.hero-visual{position:relative}
-.hero-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
-.hero-img-badge{position:absolute;bottom:2rem;left:-2rem;background:white;border-radius:16px;padding:1rem 1.25rem;box-shadow:0 8px 32px rgba(10,58,99,0.12);display:flex;align-items:center;gap:0.75rem}
-.badge-icon{width:40px;height:40px;background:var(--teal-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
-.badge-text strong{display:block;font-size:0.82rem;font-weight:700;color:var(--blue)}
-.badge-text span{font-size:0.7rem;color:var(--muted)}
-.hero-img-stats{position:absolute;top:2rem;right:-1.5rem;background:var(--gold-gradient);border-radius:14px;padding:1rem 1.2rem;color:white;text-align:center}
-.hero-img-stats .num{font-family:'Libre Baskerville',serif;font-size:1.8rem;font-weight:700;line-height:1;color:var(--white)}
-.hero-img-stats .lbl{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.75;margin-top:0.2rem}
+.hero-trust-text{font-size:0.8rem;color:rgba(255,255,255,0.7)}
+.hero-trust-text strong{color:white}
+/* Keep old classes for compatibility */
+.hero-visual{display:none}
+.hero-img-badge{display:none}
+.hero-img-stats{display:none}
 .google-reviews{background:var(--blue); color:white; text-decoration: none; font-weight:600;font-size:0.85rem;border:none;cursor:pointer}
 .google-reviews:hover{color:#d0ecff;transform:translateY(-2px)}
 /* SECTION COMMONS */
-section{padding:6rem 2rem}
+section{padding:4rem 1.2rem}
 .container{max-width:1200px;margin:0 auto}
 .section-tag{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--teal);font-weight:600;display:block;margin-bottom:0.75rem}
 .section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--blue);margin-bottom:1rem;font-weight:700;line-height:1.2}
@@ -109,6 +108,8 @@ section{padding:6rem 2rem}
 .service-num{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--teal);opacity:0.5;min-width:2rem}
 .service-info h3{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--blue);margin-bottom:0.4rem;font-weight:700}
 .service-info p{font-size:0.79rem;line-height:1.75;color:var(--muted)}
+.service-link{font-size:0.75rem;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s}
+.service-link:hover{color:var(--blue)}
 
 /* GALLERY */
 .gallery-section{background:var(--light-gray)}
@@ -192,10 +193,12 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
 .reveal.visible{opacity:1;transform:none}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:auto;padding:5rem 1.5rem 3rem;gap:2.5rem}
+  /*.hero{grid-template-columns:1fr;min-height:auto;padding:5rem 1.5rem 3rem;gap:2.5rem}
   .hero-visual{order:-1}
   .hero-img-badge{display:none}
-  .hero-img-stats{top:1rem;right:1rem}
+  .hero-img-stats{top:1rem;right:1rem}*/
+  .hero-content{padding:7rem 1.5rem 4rem}
+  .hero h1{font-size:2.2rem}
   .dentist-section{grid-template-columns:1fr;gap:4rem}
   .dentist-quote{right:1rem;bottom:-1rem}
   .info-grid{grid-template-columns:1fr}
@@ -263,7 +266,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
     </a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="/services.html">Services</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#hours">Hours</a></li>
       <li><a href="tel:0302448742" class="nav-phone"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> 0302 448742</a></li>
@@ -277,16 +280,19 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about" onclick="toggleMenu()">About</a>
-  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="/services.html" onclick="toggleMenu()">Services</a> <!--#services-->
   <a href="#gallery" onclick="toggleMenu()">Gallery</a>
   <a href="#hours" onclick="toggleMenu()">Hours & Location</a>
   <a href="tel:0302448742"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call: 0302 448742</a>
   <a href="#appointment" onclick="toggleMenu()" style="background:var(--teal);color:white;border-radius:8px;padding:0.75rem 1rem;text-align:center;border:none;font-weight:600">Book Appointment</a>
 </div>
 
-<!-- HERO -->
-<section style="padding:0">
-  <div class="hero">
+<!-- HERO — full width -->
+<section style="padding:0;margin-top:0">
+  <div class="hero-fullwidth">
+    <div class="hero-bg">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepuqyTSV5V--mhnRtg9Wesy3ZavY-MdssJnGuN7RGf9PLWV3cTic2gh64ExIG_gi61AoWF3OJYTUfibwbI0ItECrWzPjIYJZMyHH_EgVUoaVB21ulJtz1qp35k0WhZUkappAL08=w1200-h900-k-no" alt="Rivers Dental Clinic" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1400&auto=format'">
+    </div>
     <div class="hero-content">
       <div class="hero-badge">Trusted by many</div>
       <h1>Gentle Dental Care<br>You Can <em>Trust</em></h1>
@@ -302,7 +308,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <p class="hero-trust-text"><strong>5.0 rating</strong> · Loved by patients</p>
       </div>
     </div>
-    <div class="hero-visual reveal">
+    <!-- <div class="hero-visual reveal">
       <img class="hero-img-main" src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepuqyTSV5V--mhnRtg9Wesy3ZavY-MdssJnGuN7RGf9PLWV3cTic2gh64ExIG_gi61AoWF3OJYTUfibwbI0ItECrWzPjIYJZMyHH_EgVUoaVB21ulJtz1qp35k0WhZUkappAL08=w1200-h900-k-no" alt="Rivers Dental Clinic" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=800&auto=format'">
       <div class="hero-img-badge">
         <div class="badge-icon">🦷</div>
@@ -315,7 +321,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <div class="num">5★</div>
         <div class="lbl">Patient<br>Rating</div>
       </div>
-    </div>
+    </div> -->
   </div>
 </section>
 
@@ -389,6 +395,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <div class="service-info">
           <h3>Dental Checkups</h3>
           <p>Routine exams to keep your teeth healthy and catch any issues early before they become bigger problems.</p>
+          <a href="/services.html#dental-checkup" class="service-link">Read more →</a>
         </div>
       </div>
       <div class="service-item">
@@ -396,6 +403,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <div class="service-info">
           <h3>Professional Teeth Cleaning</h3>
           <p>Remove plaque buildup, maintain fresh breath, and keep your gums healthy with a thorough professional clean.</p>
+          <a href="/services.html#teeth-cleaning" class="service-link">Read more →</a>
         </div>
       </div>
       <div class="service-item">
@@ -403,6 +411,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <div class="service-info">
           <h3>Tooth Fillings</h3>
           <p>Repair cavities with care and precision, restoring your tooth's strength and protecting it from further damage.</p>
+          <a href="/services.html#dental-filling" class="service-link">Read more →</a>
         </div>
       </div>
       <div class="service-item">
@@ -410,6 +419,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <div class="service-info">
           <h3>Tooth Extraction</h3>
           <p>Safe and as comfortable as possible removal when necessary, with aftercare guidance to support your recovery.</p>
+          <a href="/services.html#tooth-extraction" class="service-link">Read more →</a>
         </div>
       </div>
       <div class="service-item">
@@ -417,17 +427,19 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <div class="service-info">
           <h3>Dental Consultation</h3>
           <p>Get clear, honest advice and professional guidance on your dental health — no jargon, just helpful explanations.</p>
+          <a href="/services.html#dental-consultation" class="service-link">Read more →</a>
         </div>
       </div>
       <div class="service-item">
         <span class="service-num">06</span>
         <div class="service-info">
-          <h3>Oral Health Education</h3>
-          <p>Learn the best practices for daily dental care, tailored to your specific teeth and lifestyle at home.</p>
+          <h3>Teeth Whitening</h3>
+          <p>Brighten your smile safely with professional-grade whitening treatments tailored to your teeth.</p>
+          <a href="/services.html#teeth-whitening" class="service-link">Read more →</a>
         </div>
       </div>
     </div>
-    <p style="text-align: center; font-size:0.9rem;line-height:1.75;color:var(--muted)">and more...</p>
+    <p style="text-align: center; font-size:0.9rem;line-height:1.75;color:var(--muted)"><a href="/services.html" style="color: var(--muted); text-decoration: none; cursor: pointer;">and more...</a></p>
   </div>
 </section>
   
@@ -709,7 +721,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
       <h4>Quick Links</h4>
       <ul>
         <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Services</a></li>
+        <li><a href="/services.html">Services</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#hours">Hours & Location</a></li>
         <li><a href="#appointment">Book Appointment</a></li>
@@ -750,4 +762,4 @@ const obs = new IntersectionObserver(entries=>{
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
 <script src="/booking.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
