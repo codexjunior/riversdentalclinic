@@ -252,17 +252,6 @@ module.exports = async function handler(req, res) {
       calendarId: process.env.GOOGLE_CALENDAR_ID,
       eventId,
     });
-
-    try {
-      await sendCancellationNotification({
-        apptDate,
-        apptTime,
-        eventDescription: event.description,
-      });
-    } catch (emailErr) {
-      console.error("[cancel] Clinic notification failed:", emailErr.message);
-    }
-
     // Format appointment time for the confirmation page
     const apptDate = appointmentStart.toLocaleDateString("en-GH", {
       weekday: "long", year: "numeric", month: "long", day: "numeric",
@@ -273,6 +262,16 @@ module.exports = async function handler(req, res) {
       timeZone: TIMEZONE,
     });
 
+    try {
+      await sendCancellationNotification({
+        apptDate,
+        apptTime,
+        eventDescription: event.description,
+      });
+    } catch (emailErr) {
+      console.error("[cancel] Clinic notification failed:", emailErr.message);
+    }
+   
     return res.status(200).send(renderPage({
       success: true,
       title: "Appointment Cancelled",
