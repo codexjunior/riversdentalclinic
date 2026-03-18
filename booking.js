@@ -43,13 +43,20 @@
     slotsLoader  = document.getElementById("b-slots-loader");
     submitBtn    = document.getElementById("b-submit");
     feedbackEl   = document.getElementById("b-feedback");
-
+    
     populateServices();
     setDateConstraints();
 
+    // Update confirmation hint in real time
+    const emailHint = document.getElementById("b-email-hint");
+    emailInput.addEventListener("input", function() {
+      emailHint.textContent = this.value.trim()
+        ? `Your appointment confirmation will be sent to ${this.value.trim()}`
+        : "Your appointment confirmation will be sent here";
+    });
     dateInput.addEventListener("change", onDateChange);
     form.addEventListener("submit", onSubmit);
-
+    
     // ── Modal open / close ──────────────────────────────────────────────────
     const modal   = document.getElementById("bookingModal");
     const openBtn = document.getElementById("openBookingModal");
