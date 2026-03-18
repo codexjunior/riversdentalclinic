@@ -7,218 +7,8 @@
 <link rel="icon" type="image/png" href="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --blue:#0A3A63;
-  --sky:#4DA6FF;
-  --teal:#00A9A5;
-  --teal-light:#E6F7F7;
-  --white:#FFFFFF;
-  --off-white:#F8FCFC;
-  --light-gray:#F2F6F9;
-  --muted:#6B7A8D;
-  --border:#D8E8F0;
-  --text:#1A2B3C;
-  --gold-gradient: linear-gradient(135deg,#F5C842 0%,#F2A900 90%)}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+<link rel="stylesheet" href="/riversstyle.css">
 
-dl, ol, ul, p {
-    margin: 0;
-    padding: 0;
-}
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
-.nav-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none}
-.nav-logo-img{width:44px;height:44px;object-fit:contain}
-.nav-brand-text{display:flex;flex-direction:column;line-height:1.1}
-.nav-brand-name{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;color:var(--blue)}
-.nav-brand-sub{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);font-weight:500}
-.nav-links{display:flex;gap:1.75rem;list-style:none;align-items:center}
-.nav-links a{color:var(--text);text-decoration:none;font-size:0.82rem;font-weight:500;opacity:0.75;transition:opacity 0.2s,color 0.2s}
-.nav-links a:hover{opacity:1;color:var(--teal)}
-.nav-cta{background:var(--teal)!important;color:white!important;padding:0.6rem 1.4rem;border-radius:100px;opacity:1!important;font-weight:600!important;transition:background 0.2s!important}
-.nav-cta:hover{background:var(--blue)!important}
-.nav-phone{font-size:0.82rem;font-weight:600;color:var(--blue)!important;opacity:1!important}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
-.hamburger span{width:24px;height:2px;background:var(--blue);border-radius:2px;transition:all 0.3s}
-.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:white;border-bottom:1px solid var(--border);padding:1.5rem 2rem;z-index:199;flex-direction:column;gap:1rem}
-.mobile-menu.open{display:flex}
-.mobile-menu a{color:var(--text);text-decoration:none;font-size:0.9rem;font-weight:500;padding:0.5rem 0;border-bottom:1px solid var(--border)}
-
-/* HERO — full width */
-.hero-fullwidth{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;margin-top:0}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{transform: scaleX(-1);opacity:0.8; width:100%;height:100%;object-fit:cover;display:block}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,58,99,0.88) 0%,rgba(10,58,99,0.65) 50%,rgba(10,58,99,0.25) 100%)}
-.hero-content{position:relative;z-index:1;padding:9rem 4rem 5rem;max-width:700px}
-.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--teal-light);border:1px solid rgba(0,169,165,0.25);color:var(--teal);font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.45rem 1rem;border-radius:100px;margin-bottom:1.5rem}
-.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.hero-fullwidth h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.15;color:var(--white);margin-bottom:1.2rem;font-weight:700}
-.hero-fullwidth h1 em{font-style:italic;color:var(--teal)}
-.hero-sub{font-size:1rem;line-height:1.85;color:var(--white);margin-bottom:2rem;max-width:420px}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
-.btn-primary{background:var(--teal);color:white;padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition: 0.2s,transform 0.2s;border:none;cursor:pointer}
-.btn-primary:hover{background:var(--blue);transform:translateY(-2px)}
-.btn-secondary{background:white;color:var(--blue);padding:0.9rem 2rem;border-radius:100px;font-weight:600;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.2s}
-.btn-secondary:hover{background:var(--blue);color:white}
-.hero-trust{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
-.hero-stars{display:flex;gap:3px}
-.hero-stars span{color:#F5C842;font-size:1rem}
-.hero-trust-text{font-size:0.8rem;color:rgba(255,255,255,0.7)}
-.hero-trust-text strong{color:white}
-/* Keep old classes for compatibility */
-.hero-visual{display:none}
-.hero-img-badge{display:none}
-.hero-img-stats{display:none}
-.google-reviews{background:var(--blue); color:white; text-decoration: none; font-weight:600;font-size:0.85rem;border:none;cursor:pointer}
-.google-reviews:hover{color:#d0ecff;transform:translateY(-2px)}
-/* SECTION COMMONS */
-section{padding:4rem 1.2rem}
-.container{max-width:1200px;margin:0 auto}
-.section-tag{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--teal);font-weight:600;display:block;margin-bottom:0.75rem}
-.section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--blue);margin-bottom:1rem;font-weight:700;line-height:1.2}
-.section-title em{font-style:italic;color:var(--teal)}
-.section-sub{font-size:0.92rem;line-height:1.85;color:var(--muted);max-width:560px}
-
-/* REVIEWS STRIP */
-.reviews-strip{background:var(--blue);padding:2.1rem 2rem}
-.reviews-grid{max-width:1200px;margin:1rem auto 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
-.review-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem}
-.review-stars{display:flex;gap:3px;margin-bottom:0.75rem}
-.review-stars span{color:#F5C842;font-size:0.9rem}
-.review-text{font-size:0.83rem;line-height:1.75;color:rgba(255,255,255,0.82);margin-bottom:1rem;font-style:italic}
-.review-author{font-size:0.72rem;font-weight:600;color:var(--sky);letter-spacing:0.05em}
-
-/* WHY US */
-.why-section{background:var(--off-white)}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem}
-.why-card{background:white;border:1px solid var(--border);border-radius:20px;padding:2rem;transition:box-shadow 0.2s,transform 0.2s}
-.why-card:hover{box-shadow:0 8px 32px rgba(10,58,99,0.1);transform:translateY(-4px)}
-.why-icon{width:52px;height:52px;border-radius:14px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.2rem}
-.why-card h3{font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--blue);margin-bottom:0.5rem;font-weight:700}
-.why-card p{font-size:0.8rem;line-height:1.8;color:var(--muted)}
-
-/* SERVICES */
-.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-top:3rem}
-.service-item{background:white;padding:2rem;display:flex;gap:1.2rem;align-items:start;transition: 0.2s}
-.service-item:hover{background:var(--teal-light)}
-.service-num{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--teal);opacity:0.5;min-width:2rem}
-.service-info h3{font-family:'Libre Baskerville',serif;font-size:1.05rem;color:var(--blue);margin-bottom:0.4rem;font-weight:700}
-.service-info p{font-size:0.79rem;line-height:1.75;color:var(--muted)}
-.service-link{font-size:0.75rem;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:0.03em;transition:color 0.2s}
-.service-link:hover{color:var(--blue)}
-
-/* GALLERY */
-.gallery-section{background:var(--light-gray)}
-.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:220px 220px;gap:0.75rem;margin-top:2.5rem}
-.gi{border-radius:16px;overflow:hidden}
-.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease}
-.gi:hover img{transform:scale(1.05)}
-.gi1{grid-column:1/6;grid-row:1/3}
-.gi2{grid-column:6/9}
-.gi3{grid-column:9/13}
-.gi4{grid-column:6/10}
-.gi5{grid-column:10/13}
-
-/* MEET DENTIST */
-.dentist-section{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto}
-.dentist-img-wrap{position:relative}
-.dentist-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;display:block}
-.dentist-quote{position:absolute;bottom:-2rem;right:-2rem;background:var(--teal);color:white;padding:1.5rem 1.75rem;border-radius:18px;max-width:260px}
-.dentist-quote p{font-size:0.82rem;line-height:1.7;font-style:italic;margin-bottom:0.75rem}
-.dentist-quote cite{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;opacity:0.85}
-.dentist-content .section-tag{margin-top:0}
-.dentist-credentials{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
-.cred-pill{padding:0.4rem 0.9rem;border-radius:100px;background:var(--teal-light);color:var(--teal);font-size:0.7rem;font-weight:600;border:1px solid rgba(0,169,165,0.2)}
-
-/* ACCESSIBILITY */
-.access-bar{background:var(--blue);padding:2.5rem 2rem}
-.access-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
-.access-title{font-family:'Libre Baskerville',serif;font-size:1.2rem;color:white;font-weight:700}
-.access-items{display:flex;gap:2rem;flex-wrap:wrap}
-.access-item{display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.82);font-size:0.8rem}
-.access-item span:first-child{font-size:1.1rem}
-
-/* HOURS & LOCATION */
-.info-section{background:var(--off-white)}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:2.5rem}
-.hours-table{width:100%;border-collapse:collapse}
-.hours-table tr{border-bottom:1px solid var(--border)}
-.hours-table tr:last-child{border-bottom:none}
-.hours-table td{padding:0.8rem 0;font-size:0.85rem}
-.hours-table td:first-child{color:var(--blue);font-weight:600}
-.hours-table td:last-child{color:var(--muted);text-align:right}
-.hours-table tr.closed td{opacity:0.4}
-.map-embed{border-radius:16px;overflow:hidden;border:1px solid var(--border)}
-.map-embed iframe{width:100%;height:320px;display:block;border:none}
-
-/* APPOINTMENT */
-.appt-section{background:linear-gradient(135deg,var(--blue) 0%,#0d5295 100%);color:white;text-align:center}
-.appt-section .section-tag{color:var(--sky);justify-content:center;display:flex}
-.appt-section .section-title{color:white;text-align:center;margin:0 auto 1rem}
-.appt-section .section-sub{color:rgba(255,255,255,0.7);margin:0 auto 2.5rem;text-align:center}
-.appt-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
-.btn-white{background:white;color:var(--blue);padding:1rem 2.5rem;border-radius:100px;font-weight:700;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s; border: none;}
-.btn-white:hover{transform:translateY(-3px)}
-.btn-outline-white{background:transparent;color:white;padding:1rem 2.5rem;border-radius:100px;font-weight:600;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;border:2px solid rgba(255,255,255,0.4);transition:all 0.2s}
-.btn-outline-white:hover{background:rgba(255,255,255,0.1);border-color:white}
-
-/* STICKY CTA */
-.sticky-cta{position:fixed;bottom:1rem;right:0.9rem;z-index:300;display:flex ;flex-direction:row ;gap:0.3rem;align-items:flex-end}
-.sticky-btn{align-items:center;padding:0.9rem 0.9rem;border-radius:50%;font-weight:700;font-size:0.78rem;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:transform 0.2s}.sticky-btn:hover{transform:scale(1.05)}
-.sticky-call{background:var(--blue);color:white}
-.sticky-wa{background:#25D366;color:white}
-
-/* FOOTER */
-footer{background:var(--text);padding:3.5rem 2rem 2rem}
-.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
-.footer-brand{display:inline-grid;align-self:center}
-.footer-logo-img{width:90px;height:90px;object-fit:cover} 
-.footer-brand-name{font-family:'Libre Baskerville',serif; font-size:1.4rem;font-weight:700;color:white}
-.footer-desc{font-size:0.8rem;line-height:1.9;color:rgba(255,255,255,0.5);max-width:260px}
-.footer-col h4{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:1rem}
-.footer-col ul{list-style:none}
-.footer-col li{font-size:0.8rem;color:rgba(255,255,255,0.55);margin-bottom:0.6rem;line-height:1.6}
-.footer-col a{color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s}
-.footer-col a:hover{color:var(--sky)}
-.footer-bottom{max-width:1200px;margin:0 auto;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-.footer-bottom p{font-size:0.68rem;color:rgba(255,255,255,0.3)}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal.visible{opacity:1;transform:none}
-
-@media(max-width:900px){
-  /*.hero{grid-template-columns:1fr;min-height:auto;padding:5rem 1.5rem 3rem;gap:2.5rem}
-  .hero-visual{order:-1}
-  .hero-img-badge{display:none}
-  .hero-img-stats{top:1rem;right:1rem}*/
-  .hero-content{padding:7rem 1.5rem 4rem}
-  .hero h1{font-size:2.2rem}
-  .dentist-section{grid-template-columns:1fr;gap:4rem}
-  .dentist-quote{right:1rem;bottom:-1rem}
-  .info-grid{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .gi1,.gi2,.gi3,.gi4,.gi5{grid-column:auto;grid-row:auto;height:200px}
-  .footer-inner{grid-template-columns:1fr 1fr;gap:2rem}
-  nav .nav-links{display:none}
-  .hamburger{display:flex}
-  section{padding:4rem 1.5rem}
-  .access-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-  .access-items{display:flex;gap:0.6rem;flex-wrap:wrap}
-  .access-item{display:flex;align-items:center;gap:0.6rem;color:rgba(255,255,255,0.82);font-size:0.8rem}
-}
-
-.icon-svgs{
-  width:16px;
-  height:16px;
-  fill:currentColor;
-}
-
-</style>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="icon-telephone" viewBox="0 0 16 16">
     <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
@@ -241,18 +31,27 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
     <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
   </symbol>
 
-<symbol id="icon-reviews" viewBox="0 0 16 16">
-  <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/>
- </symbol>
+  <symbol id="icon-reviews" viewBox="0 0 16 16">
+    <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/>
+  </symbol>
   
   <symbol id="icon-email" viewBox="0 0 16 16">
     <path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/>
     <path d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791"/>
   </symbol>
+  
+  <symbol id="icon-facebook-social" viewBox="0 0 16 16">
+    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+  </symbol>
+  
+  <symbol id="icon-instagram-social" viewBox="0 0 16 16">
+    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+  </symbol>
+
 </svg>
 </head>
-<body>
 
+<body>
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
@@ -295,7 +94,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
     <div class="hero-content">
       <div class="hero-badge">Trusted by many</div>
       <h1>Gentle Dental Care<br>You Can <em>Trust</em></h1>
-      <p class="hero-sub">Professional, patient-focused dental care in Taifa. We take our time so you feel comfortable and confident every step of the way.</p>
+      <p class="hero-sub">Professional, patient-focused dental care in Tantra. We take our time so you feel comfortable and confident every step of the way.</p>
       <div class="hero-actions">
         <a href="#appointment" class="btn-primary"><svg class="icon-svgs"><use href="#icon-calendar"/></svg> Book Appointment</a>
         <a href="tel:0302448742" class="btn-secondary"><svg class="icon-svgs"><use href="#icon-telephone"/></svg> Call Clinic</a>
@@ -345,7 +144,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
     </div>
     <div class="review-card">
       <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="review-text">"Very friendly team and down-to-earth services. The best dental clinic in Taifa."</p>
+      <p class="review-text">"Very friendly team and down-to-earth services. The best dental clinic in Tantra."</p>
       <div class="review-author">— Godson Boateng</div>
     </div>
   </div>
@@ -425,7 +224,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         <span class="service-num">05</span>
         <div class="service-info">
           <h3>Dental Consultation</h3>
-          <p>Get clear, honest advice and professional guidance on your dental health — no jargon, just helpful explanations.</p>
+          <p>Get clear, honest advice and professional guidance on your dental health.</p>
           <a href="/services.html#dental-consultation" class="service-link">Read more →</a>
         </div>
       </div>
@@ -467,7 +266,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
       <div class="gi gi2"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwersiFfSctEgymeaIkB8_lQs5iuB6aK1YF1e5wTvDXBjUtzta34JY37VSJKGGz0CC7Xut1I412sGlRuQ8CIkc8haU_BvlfgBTLSHiZswUX-7UgOrgsUubaYTdT9S4rLUpQSiRQg2=w1200-h800-k-no" alt="Clinic interior"></div>
       <div class="gi gi3"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerywEvhATTC3Ilf8sIDtU2fqtU-pW9MD2b7KVkXF9nMPn0HKCPhYw3XDrjRr1bS32IjFi1VIhFZVzT04hgm2wCtNHi5rbMZ2mMkGRK0Er8aTrUsVa2kkedtba4EsW0IfrQNWe_q=w1200-h800-k-no" alt="Clinic room"></div>
       <div class="gi gi4"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepsne5psIyfPIFwwyKW9pr8qsika7KZoEJxV4cTkJcSyrCItPahYQYg1xq4WxO4LzUxIEBy_oXluQJjO_uS7Vfq0-pYnfPbmq63hrVnU1WBeZ3QlswYGzJybZYU-kLZ0AydmWs=w1200-h900-k-no" alt="Clinic view'"></div>
-      <div class="gi gi5"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepuqyTSV5V--mhnRtg9Wesy3ZavY-MdssJnGuN7RGf9PLWV3cTic2gh64ExIG_gi61AoWF3OJYTUfibwbI0ItECrWzPjIYJZMyHH_EgVUoaVB21ulJtz1qp35k0WhZUkappAL08=w1200-h900-k-no" alt="Treatment room"></div>
+      <div class="gi gi5"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwersiFfSctEgymeaIkB8_lQs5iuB6aK1YF1e5wTvDXBjUtzta34JY37VSJKGGz0CC7Xut1I412sGlRuQ8CIkc8haU_BvlfgBTLSHiZswUX-7UgOrgsUubaYTdT9S4rLUpQSiRQg2=w1200-h800-k-no" alt="Treatment room"></div>
  
     </div>
   </div>
@@ -477,20 +276,23 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
 <section>
   <div class="dentist-section">
     <div class="dentist-img-wrap reveal">
-      <img class="dentist-img" src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwersiFfSctEgymeaIkB8_lQs5iuB6aK1YF1e5wTvDXBjUtzta34JY37VSJKGGz0CC7Xut1I412sGlRuQ8CIkc8haU_BvlfgBTLSHiZswUX-7UgOrgsUubaYTdT9S4rLUpQSiRQg2=w1200-h800-k-no" alt="Dr. Boateng" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800'">
-      <div class="dentist-quote">
-        <p>"Every patient deserves to feel calm, informed, and cared for. That's what we deliver, every single visit."</p>
+      <div style="overflow: hidden;width:100%;border-radius:24px;display:block">
+
+        <img class="dentist-img" src="https://scontent.facc5-1.fna.fbcdn.net/v/t39.30808-6/473369644_568588309420670_4696875014061744478_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFfw5vHdep7oUatxP6fhw9VS7frbglCeBNLt-tuCUJ4E8ZJJc57rEAbM2647WSYteoKN9pH2bUUxml-q2fs0zo-&_nc_ohc=sXEeaZg4QAoQ7kNvwGj7NZN&_nc_oc=AdmePJE8t-7wa17YG2S74Rgkae6Yg7eGixhnOazerEfSWnhc62A9ruELkaQSTYp4u8A&_nc_zt=23&_nc_ht=scontent.facc5-1.fna&_nc_gid=jMEKJsc9ROoduKLyPzDw5g&_nc_ss=8&oh=00_AfwOxul_v7ZSwSLm_Ic33pcHxTQMbzUHhNEa8idcVhdLvQ&oe=69BFC0DB" alt="Dr. Boateng">
+      </div>
+        <div class="dentist-quote">
+          <p>"Every patient deserves to feel calm, informed, and cared for. That's what we deliver, every single visit."</p>
         <cite>— Dr. Boateng</cite>
       </div>
     </div>
     <div class="dentist-content reveal">
-      <span class="section-tag">Meet the Dentist</span>
+      <span class="section-tag">Meet the Dent. Surgeon</span>
       <h2 class="section-title">Dr. <em>Boateng</em></h2>
       <p style="font-size:0.9rem;line-height:1.9;color:var(--muted);margin-bottom:1rem">Known by her patients for exceptional patience and kindness, Dr. Boateng takes the time to explain every procedure clearly and ensure every patient feels completely relaxed before treatment begins.</p>
-      <p style="font-size:0.9rem;line-height:1.9;color:var(--muted);margin-bottom:1.5rem">Many first-time visitors who have said they were always nervous about dental visits, have said they leave feeling calm, reassured, and genuinely cared for.</p>
+      <p style="font-size:0.9rem;line-height:1.9;color:var(--muted);margin-bottom:1.5rem">Many first-time visitors who have said they were always nervous about dental visits, leave feeling calm, reassured, and genuinely cared for.</p>
       <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem">
         <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Patient and unhurried approach</div>
-        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Clear explanations before every step</div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Clear explanations before every procedure</div>
         <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Gentle techniques to minimise discomfort</div>
         <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;color:var(--text)"><span style="color:var(--teal);font-weight:700">✓</span> Trusted by many</div>
       </div>
@@ -522,7 +324,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
     <h2 class="section-title">Hours & <em>Location</em></h2>
     <div class="info-grid">
       <div>
-        <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--blue);margin-bottom:1.25rem">Opening Hours</h3>
+        <h3 style="font-size:1.1rem;color:var(--blue);margin-bottom:1.25rem">Opening Hours</h3>
         <table class="hours-table">
           <tr><td>Monday</td><td>8:00 AM – 5:00 PM</td></tr>
           <tr><td>Tuesday</td><td>8:00 AM – 5:00 PM</td></tr>
@@ -533,13 +335,14 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
           <tr class="closed"><td>Sunday</td><td>Closed</td></tr>
         </table>
         <div style="margin-top:2rem;padding:1.5rem;background:white;border-radius:16px;border:1px solid var(--border)">
-          <h3 style="font-family:'Libre Baskerville',serif;font-size:1rem;color:var(--blue);margin-bottom:1rem">Contact & Address</h3>
+          <h3 style="font-size:1rem;color:var(--blue);margin-bottom:1rem">Contact & Address</h3>
           <div style="display:flex;flex-direction:column;gap:0.75rem">
             <div style="display:flex;gap:0.75rem;align-items:start">
               <span style="font-size:1rem;margin-top:1px"><svg class="icon-svgs"><use href="#icon-location"/></svg></span>
               <div>
-                <div style="font-size:0.82rem;font-weight:600;color:var(--blue)">Opposite GOIL Filling Station</div>
-                <div style="font-size:0.8rem;color:var(--muted)">Tantra Street, Taifa, Accra</div>
+                <div> <a href="http://maps.app.goo.gl/KM9bcfFeFxCbfNF3A" style="font-size:0.82rem;font-weight:600;color:var(--teal); text-decoration: none;">
+                  Opposite GOIL Filling Station</a></div>
+                <div style="font-size:0.8rem;color:var(--muted)">Tantra, Accra</div>
               </div>
             </div>
             <div style="display:flex;gap:0.75rem;align-items:center">
@@ -550,7 +353,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
         </div>
       </div>
       <div>
-        <h3 style="font-family:'Libre Baskerville',serif;font-size:1.1rem;color:var(--blue);margin-bottom:1.25rem">Find Us on the Map</h3>
+        <h3 style="font-size:1.1rem;color:var(--blue);margin-bottom:1.25rem">Find Us on the Map</h3>
         <div class="map-embed">
           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.8!2d-0.2465136!3d5.6455091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9901e738275d%3A0x85a35b8f87171a2c!2sRivers%20Dental%20Clinic!5e0!3m2!1sen!2sgh!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
@@ -656,7 +459,7 @@ footer{background:var(--text);padding:3.5rem 2rem 2rem}
 /* Header */
 .bm-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.75rem}
 .bm-eyebrow{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:0.3rem}
-.bm-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;color:var(--blue);line-height:1.2}
+.bm-title{font-size:1.5rem;font-weight:700;color:var(--blue);line-height:1.2}
 .bm-close{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:var(--light-gray);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);flex-shrink:0;transition:background 0.2s,color 0.2s}
 .bm-close svg{width:16px;height:16px}
 .bm-close:hover{background:var(--blue);border-color:var(--blue);color:white}
@@ -707,49 +510,18 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
 </style>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div  style="display:grid; justify-content: center;">
-      <div class="footer-brand">
-        <img class="footer-logo-img" src="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png" alt="Rivers Dental Clinic">
-        <span class="footer-brand-name">Rivers Dental Clinic</span>
-      </div>
-      <p class="footer-desc">Gentle dental care for individuals and families in Taifa, Accra. Where your comfort always comes first.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="/services.html">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#hours">Hours & Location</a></li>
-        <li><a href="#appointment">Book Appointment</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <ul>
-        <li><svg class="icon-svgs"><use href="#icon-telephone"/></svg> <a href="tel:0302448742">030 244 8742</a></li>
-        <li><svg class="icon-svgs"><use href="#icon-location"/></svg> <a href="https://maps.app.goo.gl/KM9bcfFeFxCbfNF3A" target="_blank">Opposite GOIL Filling Station</a></li>
-        <li><svg class="icon-svgs"><use href="#icon-email"/></svg> <a href="mailto:riversdentalghana@gmail.com" target="_blank">Send us an Email</a></li>
-        <li>Tantra Street, Taifa</li>
-        <li>Accra, Ghana</li>
-        <li style="margin-top:0.5rem;color:rgba(255,255,255,0.4);font-size:0.72rem">Mon–Fri: 8am–5pm</li>
-        <li style="color:rgba(255,255,255,0.4);font-size:0.72rem">Sat: 12pm–4pm</li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2025 Rivers Dental Clinic · Taifa, Accra, Ghana · All rights reserved</p>
-    <p>Gentle Dentistry You Can Trust</p>
-  </div>
-</footer>
+<div id="footer-placeholder"></div>
 
 <!-- STICKY CTA -->
 <div class="sticky-cta">
   <a href="https://wa.me/233269420123?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="sticky-btn sticky-wa"><svg class="icon-svgs"><use href="#icon-whatsapp"/></svg></a>
   <a href="tel:0302448742" class="sticky-btn sticky-call"><svg class="icon-svgs"><use href="#icon-telephone"/></svg></a>
 </div>
+
+<script src="/booking.js"></script>
+<script>
+  fetch('/footer.html').then(r=>r.text()).then(h=>document.getElementById('footer-placeholder').innerHTML=h);
+</script>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 function toggleMenu(){
@@ -760,5 +532,7 @@ const obs = new IntersectionObserver(entries=>{
 },{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 </script>
-<script src="/booking.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

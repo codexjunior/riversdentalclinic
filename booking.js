@@ -22,7 +22,6 @@
     "Teeth Whitening",
     "Root Canal Treatment",
     "Dental Filling",
-    "Orthodontic Consultation",
   ];
 
   // ─── DOM refs (populated after DOMContentLoaded) ──────────────────────────
@@ -62,7 +61,8 @@
       // Focus first field for accessibility
       setTimeout(() => nameInput.focus(), 50);
     }
-
+    window.openBookingModal = openModal;
+    
     function closeModal() {
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
@@ -345,4 +345,5 @@
       timeZone: "Africa/Accra",
     });
   }
+
 })();

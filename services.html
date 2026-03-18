@@ -4,93 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Services — Rivers Dental Clinic</title>
-<meta name="description" content="Explore the full range of dental services at Rivers Dental Clinic, Taifa, Accra. From routine checkups to root canal treatment.">
+<meta name="description" content="Explore the full range of dental services at Rivers Dental Clinic, Tantra, Accra. From routine checkups to root canal treatment. Visit our services page to learn more about how we can care for your smile or call us at 030 244 8742 to book an appointment.">
 <link rel="icon" type="image/png" href="https://afridoctor.com/cdn/storage/userFiles/BStstTNLapGT8haog/original/BStstTNLapGT8haog.png">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --blue:#0A3A63;--sky:#4DA6FF;--teal:#00A9A5;--teal-light:#E6F7F7;
-  --white:#FFFFFF;--off-white:#F8FCFC;--light-gray:#F2F6F9;
-  --muted:#6B7A8D;--border:#D8E8F0;--text:#1A2B3C}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white)}
+<link rel="stylesheet" href="/riversstyle.css">
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 2rem}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:72px}
-.nav-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none}
-.nav-logo-img{width:44px;height:44px;object-fit:contain}
-.nav-brand-text{display:flex;flex-direction:column;line-height:1.1}
-.nav-brand-name{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;color:var(--blue)}
-.nav-brand-sub{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);font-weight:500}
-.nav-links{display:flex;align-items:center;gap:1.5rem}
-.nav-back{font-size:0.82rem;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}
-.nav-back:hover{color:var(--teal)}
-.nav-cta{background:var(--teal);color:white;padding:0.6rem 1.4rem;border-radius:100px;font-weight:600;font-size:0.82rem;text-decoration:none;transition:background 0.2s}
-.nav-cta:hover{background:var(--blue)}
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-telephone" viewBox="0 0 16 16">
+    <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+  </symbol>
 
-/* ── PAGE HERO ── */
-.page-hero{margin-top:72px;background:linear-gradient(135deg,var(--blue) 0%,#0d5295 100%);padding:3.5rem 2rem}
-.page-hero-inner{max-width:1200px;margin:0 auto}
-.page-crumb{font-size:0.7rem;color:rgba(255,255,255,0.45);margin-bottom:0.75rem}
-.page-crumb a{color:rgba(255,255,255,0.45);text-decoration:none}
-.page-crumb a:hover{color:white}
-.page-tag{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);font-weight:600;display:block;margin-bottom:0.6rem}
-.page-hero h1{font-family:'Libre Baskerville',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:white;font-weight:700;line-height:1.15;margin-bottom:0.75rem}
-.page-hero p{color:rgba(255,255,255,0.7);font-size:0.92rem;max-width:540px;line-height:1.75}
+  <symbol id="icon-whatsapp" viewBox="0 0 16 16">
+    <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+  </symbol>
 
-/* ── LAYOUT ── */
-.services-layout{max-width:1000px;margin:0 auto;padding:3rem 2rem}
+  <symbol id="icon-location" viewBox="0 0 16 16">
+    <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+  </symbol>
 
-/* ── SERVICE DROPDOWN ── */
-.service-dropdown-wrap{margin-bottom:2rem}
-.service-dropdown-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:0.5rem;display:block}
-.service-dropdown{width:100%;padding:0.85rem 1rem;border:1.5px solid var(--border);border-radius:12px;font-size:0.92rem;font-family:'Inter',sans-serif;color:var(--text);background:white;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath fill='%236B7A8D' d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;transition:border-color 0.2s,box-shadow 0.2s}
-.service-dropdown:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,169,165,0.1)}
+  <symbol id="icon-calendar" viewBox="0 0 16 16">
+    <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
+    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
+  </symbol>
 
-/* ── SERVICE PANEL ── */
-.service-panel{display:none;animation:fadeIn 0.25s ease}
-.service-panel.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  <symbol id="icon-directions" viewBox="0 0 16 16">
+    <path fill-rule="evenodd" d="M15.817.113A.5.5 0 0 1 16 .5v14a.5.5 0 0 1-.402.49l-5 1a.5.5 0 0 1-.196 0L5.5 15.01l-4.902.98A.5.5 0 0 1 0 15.5v-14a.5.5 0 0 1 .402-.49l5-1a.5.5 0 0 1 .196 0L10.5.99l4.902-.98a.5.5 0 0 1 .415.103M10 1.91l-4-.8v12.98l4 .8zm1 12.98 4-.8V1.11l-4 .8zm-6-.8V1.11l-4 .8v12.98z"/>
+  </symbol>
 
-.service-image{width:100%;height:320px;object-fit:cover;border-radius:20px;display:block;margin-bottom:2rem}
-.service-tag-sm{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:0.5rem}
-.service-panel h1{font-family:'Libre Baskerville',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--blue);font-weight:700;line-height:1.2;margin-bottom:0.75rem}
-.service-tagline{font-size:0.95rem;color:var(--muted);line-height:1.75;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
-.service-intro{font-size:0.92rem;line-height:1.9;color:#3a4a5c;padding-left:1.1rem;border-left:3px solid var(--teal);margin-bottom:2.5rem}
+  <symbol id="icon-reviews" viewBox="0 0 16 16">
+    <path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/>
+  </symbol>
+  
+  <symbol id="icon-email" viewBox="0 0 16 16">
+    <path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/>
+    <path d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791"/>
+  </symbol>
+  
+  <symbol id="icon-facebook-social" viewBox="0 0 16 16">
+    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+  </symbol>
+  
+  <symbol id="icon-instagram-social" viewBox="0 0 16 16">
+    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+  </symbol>
 
-.prose-section{margin-bottom:2rem}
-.prose-section h2{font-family:'Libre Baskerville',serif;font-size:1.15rem;color:var(--blue);margin-bottom:0.6rem;font-weight:700}
-.prose-section p{font-size:0.88rem;line-height:1.9;color:#3a4a5c}
-
-/* FAQs */
-.faq-heading{font-family:'Libre Baskerville',serif;font-size:1.3rem;color:var(--blue);font-weight:700;margin:2.5rem 0 1rem;padding-top:2rem;border-top:1px solid var(--border)}
-.faq-item{border-bottom:1px solid var(--border)}
-.faq-q{width:100%;background:none;border:none;padding:1rem 0;text-align:left;font-size:0.88rem;font-weight:600;color:var(--blue);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Inter',sans-serif}
-.faq-icon{font-size:1.1rem;color:var(--teal);flex-shrink:0;transition:transform 0.25s;line-height:1}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
-.faq-a p{font-size:0.85rem;line-height:1.8;color:var(--muted);padding-bottom:1rem}
-.faq-item.open .faq-a{max-height:200px}
-.faq-item.open .faq-icon{transform:rotate(45deg)}
-
-/* Book CTA strip */
-.panel-cta{margin-top:2.5rem;background:linear-gradient(135deg,var(--blue),#0d5295);border-radius:16px;padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-.panel-cta h3{font-family:'Libre Baskerville',serif;font-size:1.1rem;color:white;margin-bottom:0.25rem}
-.panel-cta p{font-size:0.8rem;color:rgba(255,255,255,0.65)}
-.btn-white{background:white;color:var(--blue);padding:0.85rem 2rem;border-radius:100px;font-weight:700;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:transform 0.2s;border:none;cursor:pointer;white-space:nowrap}
-.btn-white:hover{transform:translateY(-2px)}
-
-/* ── FOOTER ── */
-footer{background:var(--text);padding:2rem;text-align:center;margin-top:4rem}
-footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
-
-/* ── MOBILE ── */
-@media(max-width:860px){
-  .services-layout{padding:2rem 1.5rem}
-  .service-image{height:220px}
-}
-</style>
+</svg>
 </head>
 <body>
 
@@ -114,10 +72,10 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
 <!-- PAGE HERO -->
 <div class="page-hero">
   <div class="page-hero-inner">
-    <p class="page-crumb"><a href="/">Home</a> › Services</p>
+    <p class="page-crumb"><a href="/">Home </a>>  Services</p>
     <span class="page-tag">What We Offer</span>
     <h1>Our Dental <em style="font-style:italic;color:#7ee8e6">Services</em></h1>
-    <p>From routine checkups to specialist treatments.mSelect a service to learn more.</p>
+    <p>From routine checkups to specialist treatments. Select a service to learn more.</p>
   </div>
 </div>
 
@@ -135,7 +93,6 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       <option value="dental-consultation">Dental Consultation</option>
       <option value="teeth-whitening">Teeth Whitening</option>
       <option value="root-canal">Root Canal Treatment</option>
-      <option value="orthodontic-consultation">Orthodontic Consultation</option>
     </select>
   </div>
 
@@ -144,15 +101,15 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
 
     <!-- ═══ DENTAL CHECKUP ═══ -->
     <div class="service-panel active" id="panel-dental-checkup">
-      <img class="service-image" src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&auto=format&fit=crop&q=80" alt="Dental Checkup" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" style="object-position: 50% 62%;" src="https://instagram.facc5-1.fna.fbcdn.net/v/t51.82787-15/622440232_18069881948438981_5017491829310539080_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&ig_cache_key=MzA3MjY0OTEzMzE4OTc4NDA2NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6InhwaWRzLjEwMjR4NzY4LnNkci5DMyJ9&_nc_ohc=kJTUqrbdEn8Q7kNvwERZ--2&_nc_oc=Admb4bxoStNGvlg9A6jOhQ6H9NENu641PuxUgFPPtvntRRXltgOSOjuTJIcpIWO-3Q0&_nc_ad=z-m&_nc_cid=1581&_nc_zt=23&_nc_ht=instagram.facc5-1.fna&_nc_gid=B29xqQiNLJCCyHY0LnHb8g&_nc_ss=8&oh=00_AfyQo56Gms9YbhFV2U0cGhv1fCJN5-wFqRQIM-aI9gpQQQ&oe=69BF18AE" alt="Dental Checkup">
       <p class="service-tag-sm">Preventive Care</p>
       <h1>Dental Checkup</h1>
-      <p class="service-tagline">Prevention is the best medicine — stay ahead of problems with a routine exam.</p>
-      <p class="service-intro">A dental checkup is the foundation of good oral health. At Rivers Dental Clinic, we recommend every patient visits at least once every six months. Regular checkups allow us to detect issues early — before they become painful or expensive — and keep your teeth and gums in the best possible condition.</p>
+      <p class="service-tagline">Prevention is the best medicine.</p>
+      <p class="service-intro">A dental checkup is the foundation of good oral health. At Rivers Dental Clinic, we recommend every patient visits at least once every six months. Regular checkups allow us to detect issues early before they become painful or expensive, and keep your teeth and gums in the best possible condition.</p>
 
       <div class="prose-section">
         <h2>What Happens During a Checkup?</h2>
-        <p>Your visit begins with a brief conversation about your oral health history and any current concerns. We then carry out a thorough visual examination of your teeth, gums, tongue, and jaw — looking for early signs of decay, gum disease, and other abnormalities. Where needed, X-rays reveal problems hidden beneath the surface.</p>
+        <p>Your visit begins with a brief conversation about your oral health history and any current concerns. We then carry out a thorough visual examination of your teeth, gums, tongue, and jaw.</p>
       </div>
       <div class="prose-section">
         <h2>Professional Cleaning Included</h2>
@@ -165,18 +122,18 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
 
       <p class="faq-heading">Frequently Asked Questions</p>
       <div class="faq-item"><button class="faq-q" >Does a dental checkup hurt?<span class="faq-icon">+</span></button><div class="faq-a"><p>A routine checkup is generally painless. If you feel any sensitivity during the cleaning or examination, let us know and we will adjust our approach.</p></div></div>
-      <div class="faq-item"><button class="faq-q" >Do I need X-rays every visit?<span class="faq-icon">+</span></button><div class="faq-a"><p>Not necessarily. X-rays are taken based on your oral health history and what we observe during the exam — not every single visit.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Do I need X-rays every visit?<span class="faq-icon">+</span></button><div class="faq-a"><p>Not necessarily. X-rays are taken based on your oral health history and what we observe during the exam.</p></div></div>
       <div class="faq-item"><button class="faq-q" >What if the dentist finds a problem?<span class="faq-icon">+</span></button><div class="faq-a"><p>We will explain exactly what we found, what it means, and your options. You will never be rushed into treatment.</p></div></div>
 
-      <div class="panel-cta"><div><h3>Ready to book a checkup?</h3><p>Appointments available Mon–Fri 9am–5pm · Sat 12pm–4pm</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>Ready to book a checkup?</h3><p>Appointments available Mon–Fri 9am–5pm · Sat 12pm–4pm</p></div><button class="btn-white open-booking-modal">Book Now</button></div>
     </div>
 
     <!-- ═══ TEETH CLEANING ═══ -->
     <div class="service-panel" id="panel-teeth-cleaning">
-      <img class="service-image" src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1200&auto=format&fit=crop&q=80" alt="Teeth Cleaning" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" src="https://images.pexels.com/photos/3845709/pexels-photo-3845709.jpeg" alt="Teeth Cleaning">
       <p class="service-tag-sm">Hygiene</p>
       <h1>Professional Teeth Cleaning</h1>
-      <p class="service-tagline">Go beyond what brushing alone can achieve — a clean mouth is a healthy mouth.</p>
+      <p class="service-tagline">Go beyond what brushing alone can achieve </p>
       <p class="service-intro">No matter how diligently you brush and floss, there are areas of the mouth that are simply difficult to clean at home. Professional teeth cleaning at Rivers Dental Clinic removes the buildup that accumulates over time, helping to prevent gum disease, cavities, and bad breath.</p>
 
       <div class="prose-section">
@@ -197,12 +154,12 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       <div class="faq-item"><button class="faq-q" >Will cleaning whiten my teeth?<span class="faq-icon">+</span></button><div class="faq-a"><p>Cleaning removes surface stains and makes your teeth brighter, but it is not the same as whitening treatment. Ask us about our teeth whitening service for a more noticeable change.</p></div></div>
       <div class="faq-item"><button class="faq-q" >Can I eat after a cleaning?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes, you can eat normally after a professional clean. If fluoride treatment was applied, we may advise waiting 30 minutes before eating or drinking.</p></div></div>
 
-      <div class="panel-cta"><div><h3>Book a professional clean</h3><p>Keep your gums healthy and your smile fresh</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>Book a professional clean</h3><p>Keep your gums healthy and your smile fresh</p></div><button class="btn-white open-booking-modal">Book Now</button></div>
     </div>
 
     <!-- ═══ DENTAL FILLING ═══ -->
     <div class="service-panel" id="panel-dental-filling">
-      <img class="service-image" src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1200&auto=format&fit=crop&q=80" alt="Dental Filling" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" style="object-position: 50% 73%;" src="https://scontent.facc5-1.fna.fbcdn.net/v/t39.30808-6/473262283_566981742914660_5183933741989870992_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeG92pSTK1VJZJ9ki2lBXMxu8O5j4DNYQvTw7mPgM1hC9KiVA43EFrEaavk2Cz4370Ag9D1T6tgMbdBAQZohYvj_&_nc_ohc=sTSEHdha5LgQ7kNvwFfldMJ&_nc_oc=AdmTFE5Fx58Yq_dijkxfEuMvVKQdlx0uaQDAKJ4WG_qffFfNfd1_oCGUVBC4sa5XObc&_nc_zt=23&_nc_ht=scontent.facc5-1.fna&_nc_gid=n8iNYXPLkCp-quPDDpkmwA&_nc_ss=8&oh=00_AfwL6xEFOPLfdzetupeF9G5aj7kW4JGB_QiOYiMRFiNyAA&oe=69BF3272" alt="Dental Filling">
       <p class="service-tag-sm">Restorative</p>
       <h1>Dental Filling</h1>
       <p class="service-tagline">Treat cavities early, protect your tooth, and restore full function.</p>
@@ -226,16 +183,16 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       <div class="faq-item"><button class="faq-q" >How long does a filling last?<span class="faq-icon">+</span></button><div class="faq-a"><p>With good oral hygiene, composite fillings typically last 7–10 years or longer. Regular checkups allow us to monitor and replace them if needed.</p></div></div>
       <div class="faq-item"><button class="faq-q" >What happens if I ignore a cavity?<span class="faq-icon">+</span></button><div class="faq-a"><p>Untreated decay spreads deeper into the tooth and can eventually require root canal treatment or extraction. It is always better to address cavities early.</p></div></div>
 
-      <div class="panel-cta"><div><h3>Treat a cavity today</h3><p>The sooner it is treated, the simpler and less costly the procedure</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>Treat a cavity today</h3><p>The sooner it is treated, the simpler and less costly the procedure</p></div><button class="btn-white open-booking-modal">Book Now</button></div>
     </div>
 
     <!-- ═══ TOOTH EXTRACTION ═══ -->
     <div class="service-panel" id="panel-tooth-extraction">
-      <img class="service-image" src="https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?w=1200&auto=format&fit=crop&q=80" alt="Tooth Extraction" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" src="https://images.pexels.com/photos/6502542/pexels-photo-6502542.jpeg" alt="Tooth Extraction">
       <p class="service-tag-sm">Oral Surgery</p>
       <h1>Tooth Extraction</h1>
-      <p class="service-tagline">When removal is the kindest option — handled with care and compassion.</p>
-      <p class="service-intro">Our first priority is always to save a natural tooth wherever possible. However, there are situations where extraction is the safest course of action. When that time comes, we ensure the procedure is as comfortable and stress-free as possible.</p>
+      <p class="service-tagline">When removal is the kindest option.</p>
+      <p class="service-intro">Our first priority is always to save a natural tooth wherever possible. However, there are situations where extraction is the safest course of action. When that time comes, we ensure the procedure is as comfortable as possible.</p>
 
       <div class="prose-section">
         <h2>When Is Extraction Necessary?</h2>
@@ -243,7 +200,7 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       </div>
       <div class="prose-section">
         <h2>The Procedure</h2>
-        <p>A local anaesthetic fully numbs the tooth, gum, and surrounding bone before we begin. You will feel pressure and movement during the procedure, but not pain. For a straightforward extraction, the tooth is carefully loosened and removed — typically quicker than most patients expect.</p>
+        <p>A local anaesthetic fully numbs the tooth, gum, and surrounding bone before we begin. You will feel pressure and movement during the procedure, but not pain. For a straightforward extraction, the tooth is carefully loosened and removed. The procedure, however, is much quicker than most patients expect.</p>
       </div>
       <div class="prose-section">
         <h2>Recovery and Aftercare</h2>
@@ -255,12 +212,12 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       <div class="faq-item"><button class="faq-q" >How long does recovery take?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most patients feel back to normal within 3–5 days. The socket fully heals over several weeks. Stick to soft foods for the first 24–48 hours.</p></div></div>
       <div class="faq-item"><button class="faq-q" >Can I replace the extracted tooth?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Options include dental implants, bridges, or partial dentures. We are happy to discuss the best replacement option for your situation.</p></div></div>
 
-      <div class="panel-cta"><div><h3>Concerned about a tooth?</h3><p>Book a consultation and we will find the best path forward</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>Concerned about a tooth?</h3><p>Book a consultation and we will find the best path forward</p></div><button class="btn-white open-booking-modal"> Book Now</button></div>
     </div>
 
     <!-- ═══ DENTAL CONSULTATION ═══ -->
     <div class="service-panel" id="panel-dental-consultation">
-      <img class="service-image" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&auto=format&fit=crop&q=80" alt="Dental Consultation" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" style="object-position: 50% 62%;" src="https://images.pexels.com/photos/5355719/pexels-photo-5355719.jpeg" alt="Dental Consultation">
       <p class="service-tag-sm">Advisory</p>
       <h1>Dental Consultation</h1>
       <p class="service-tagline">Clear answers, honest advice, and a plan that works for you.</p>
@@ -268,7 +225,7 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
 
       <div class="prose-section">
         <h2>What We Cover</h2>
-        <p>During your consultation, we will review your dental history, listen to your concerns, and carry out a relevant examination. We will explain our findings in plain language — no confusing jargon — and walk you through any recommended options including what each involves, what it costs, and how long it takes.</p>
+        <p>During your consultation, we will review your dental history and listen to your concerns, and carry out any examination that is required. We will explain our findings in plain language, walking you through any recommended options including what each involves, what it costs, and how long it takes.</p>
       </div>
       <div class="prose-section">
         <h2>Who Should Book a Consultation?</h2>
@@ -280,24 +237,24 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       </div>
 
       <p class="faq-heading">Frequently Asked Questions</p>
-      <div class="faq-item"><button class="faq-q" >Do I need a referral to book?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can book a consultation directly with us at any time — no referral is required.</p></div></div>
+      <div class="faq-item"><button class="faq-q" >Do I need a referral to book?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can book a consultation directly with us via out <span style="cursor:pointer;" onclick="openBookingModal()">website</span> or <a href="http://maps.app.goo.gl/KM9bcfFeFxCbfNF3A">visit our office</a>.</p></div></div>
       <div class="faq-item"><button class="faq-q" >How long does a consultation take?<span class="faq-icon">+</span></button><div class="faq-a"><p>Typically 20 to 30 minutes, though this can vary depending on the complexity of your concerns.</p></div></div>
       <div class="faq-item"><button class="faq-q" >Will I need treatment on the same day?<span class="faq-icon">+</span></button><div class="faq-a"><p>Not unless you want to and it is appropriate. A consultation is about information and planning, not immediate treatment.</p></div></div>
 
-      <div class="panel-cta"><div><h3>Have a question or concern?</h3><p>Book a consultation and get the answers you need</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>Have a question or concern?</h3><p>Book a consultation and get the answers you need</p></div><button class="btn-white open-booking-modal"> Book Now</button></div>
     </div>
 
     <!-- ═══ TEETH WHITENING ═══ -->
     <div class="service-panel" id="panel-teeth-whitening">
-      <img class="service-image" src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1200&auto=format&fit=crop&q=80" alt="Teeth Whitening" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" src="https://images.pexels.com/photos/6529110/pexels-photo-6529110.jpeg" alt="Teeth Whitening">
       <p class="service-tag-sm">Cosmetic</p>
       <h1>Teeth Whitening</h1>
-      <p class="service-tagline">A brighter, more confident smile — safely and professionally done.</p>
-      <p class="service-intro">Teeth naturally darken over time due to aging, diet, and lifestyle habits. Professional teeth whitening is a safe, effective way to lighten the shade of your teeth and restore a brighter smile — with results that over-the-counter products simply cannot match.</p>
+      <p class="service-tagline">A brighter, more confident smile.</p>
+      <p class="service-intro">Teeth naturally darken over time due to aging, diet, and lifestyle habits. Professional teeth whitening is a safe, effective way to lighten the shade of your teeth and restore a brighter smile.</p>
 
       <div class="prose-section">
         <h2>Why Choose Professional Whitening?</h2>
-        <p>Shop-bought kits use low concentrations of whitening agents and ill-fitting trays that can cause uneven results and gum irritation. Professional whitening uses higher-grade products applied by trained dental professionals — delivering faster, more even, and longer-lasting results with proper care taken to protect your gums and enamel throughout.</p>
+        <p>Shop-bought kits use low concentrations of whitening agents and ill-fitting trays that can cause uneven results and gum irritation. Professional whitening uses higher-grade products applied by trained dental professionals, giving you longer-lasting results with proper care taken to protect your gums and enamel throughout.</p>
       </div>
       <div class="prose-section">
         <h2>What Causes Discolouration?</h2>
@@ -313,20 +270,20 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       <div class="faq-item"><button class="faq-q" >How white will my teeth get?<span class="faq-icon">+</span></button><div class="faq-a"><p>Results vary depending on the natural shade of your teeth and type of discolouration. We will give you a realistic expectation during your initial assessment.</p></div></div>
       <div class="faq-item"><button class="faq-q" >Will whitening work on crowns or veneers?<span class="faq-icon">+</span></button><div class="faq-a"><p>Whitening agents only affect natural tooth enamel and will not change the colour of crowns, veneers, or fillings. We will discuss this with you before starting treatment.</p></div></div>
 
-      <div class="panel-cta"><div><h3>Ready for a brighter smile?</h3><p>Safe, professional whitening at Rivers Dental Clinic</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>Ready for a brighter smile?</h3><p>Safe, professional whitening at Rivers Dental Clinic</p></div><button class="btn-white open-booking-modal">Book Now</button></div>
     </div>
 
     <!-- ═══ ROOT CANAL ═══ -->
     <div class="service-panel" id="panel-root-canal">
-      <img class="service-image" src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1200&auto=format&fit=crop&q=80" alt="Root Canal Treatment" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
+      <img class="service-image" style="object-position: 50% 38%;" src="https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg" alt="Root Canal Treatment">
       <p class="service-tag-sm">Endodontics</p>
       <h1>Root Canal Treatment</h1>
-      <p class="service-tagline">Relieve the pain, save the tooth — root canal treatment is gentler than you think.</p>
+      <p class="service-tagline">Relieve the pain and save the tooth.</p>
       <p class="service-intro">Root canal treatment has a reputation for being feared, but in reality it is no more uncomfortable than having a filling. At Rivers Dental Clinic, we approach every root canal procedure with care and patience, ensuring you feel as relaxed and pain-free as possible throughout.</p>
 
       <div class="prose-section">
         <h2>What Is Root Canal Treatment?</h2>
-        <p>Inside every tooth is soft tissue called the pulp, containing nerves and blood vessels. When the pulp becomes infected — due to deep decay, a cracked tooth, or repeated dental procedures — it can cause significant pain and, if untreated, lead to abscess or tooth loss. Root canal treatment removes the infected pulp, cleans the canals, and seals the tooth to prevent reinfection.</p>
+        <p>Inside every tooth is soft tissue called the pulp, containing nerves and blood vessels. When the pulp becomes infected either due to deep decay, a cracked tooth, or something more severe, it can cause significant pain and, if untreated, lead to abscess or tooth loss. Root canal treatment removes the infected pulp, cleans the canals, and seals the tooth to prevent reinfection.</p>
       </div>
       <div class="prose-section">
         <h2>The Procedure</h2>
@@ -334,7 +291,7 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       </div>
       <div class="prose-section">
         <h2>Recovery</h2>
-        <p>Mild soreness is normal for a few days after treatment and can be managed with over-the-counter pain relief. Most patients return to their normal routine the following day. With proper care and a protective crown, a treated tooth can last many years — often a lifetime.</p>
+        <p>Mild soreness is normal for a few days after treatment and can be managed with over-the-counter pain relief. Most patients return to their normal routine the following day. With proper care and a protective crown, a treated tooth can last many years.</p>
       </div>
 
       <p class="faq-heading">Frequently Asked Questions</p>
@@ -342,52 +299,11 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
       <div class="faq-item"><button class="faq-q" >How many appointments will I need?<span class="faq-icon">+</span></button><div class="faq-a"><p>Most root canals are completed in one or two appointments depending on the complexity and degree of infection.</p></div></div>
       <div class="faq-item"><button class="faq-q" >Is it better to extract the tooth instead?<span class="faq-icon">+</span></button><div class="faq-a"><p>Preserving your natural tooth is almost always the better long-term outcome. A treated tooth is generally stronger and more functional than any replacement option.</p></div></div>
 
-      <div class="panel-cta"><div><h3>In pain? Don't wait.</h3><p>Book an appointment and we will assess and treat promptly</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
-    </div>
-
-    <!-- ═══ ORTHODONTIC CONSULTATION ═══ -->
-    <div class="service-panel" id="panel-orthodontic-consultation">
-      <img class="service-image" src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=1200&auto=format&fit=crop&q=80" alt="Orthodontic Consultation" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffbb172939e?w=1200&auto=format'">
-      <p class="service-tag-sm">Orthodontics</p>
-      <h1>Orthodontic Consultation</h1>
-      <p class="service-tagline">The first step to a straighter, healthier smile starts with a conversation.</p>
-      <p class="service-intro">Orthodontic treatment is about more than aesthetics — straight teeth are easier to clean, place less strain on the jaw, and significantly improve confidence. Our orthodontic consultations help you understand your options clearly before committing to any course of treatment.</p>
-
-      <div class="prose-section">
-        <h2>What We Assess</h2>
-        <p>We examine your teeth, bite, and jaw alignment to determine whether orthodontic treatment would be beneficial and, if so, which approach would suit you best. Common reasons include crowded or overlapping teeth, gaps between teeth, a misaligned bite (overbite, underbite, or crossbite), and teeth that have shifted after an extraction.</p>
-      </div>
-      <div class="prose-section">
-        <h2>Suitable for All Ages</h2>
-        <p>Orthodontic treatment is effective for both children and adults. Starting treatment earlier tends to produce faster results, but it is never too late to benefit from straighter teeth. For children, an initial assessment around age 7 allows us to monitor development and plan ahead.</p>
-      </div>
-      <div class="prose-section">
-        <h2>Referral to a Specialist</h2>
-        <p>Depending on the complexity of your case, we may refer you to an orthodontist — a dentist with additional specialist training in tooth alignment and jaw correction. We will always explain why and help coordinate your care for a smooth transition.</p>
-      </div>
-
-      <p class="faq-heading">Frequently Asked Questions</p>
-      <div class="faq-item"><button class="faq-q" >At what age should children have an assessment?<span class="faq-icon">+</span></button><div class="faq-a"><p>Around age 7, when the first adult molars have emerged. Early assessment does not necessarily mean early treatment — it allows us to monitor development and plan ahead.</p></div></div>
-      <div class="faq-item"><button class="faq-q" >Is orthodontic treatment painful?<span class="faq-icon">+</span></button><div class="faq-a"><p>There is usually some initial pressure after fittings and adjustments, but this is temporary. Most patients adapt quickly within the first week.</p></div></div>
-      <div class="faq-item"><button class="faq-q" >How long does treatment take?<span class="faq-icon">+</span></button><div class="faq-a"><p>Treatment duration typically ranges from 12 to 24 months depending on the severity of the case. We will give you a specific estimate after your assessment.</p></div></div>
-
-      <div class="panel-cta"><div><h3>Interested in straighter teeth?</h3><p>Book a consultation and explore your options</p></div><button class="btn-white open-booking-modal">📅 Book Now</button></div>
+      <div class="panel-cta"><div><h3>In pain? Don't wait.</h3><p>Book an appointment and we will assess and treat promptly</p></div><button class="btn-white open-booking-modal">Book Now</button></div>
     </div>
 
   </main>
 </div>
-
-<footer>
-  <p>© 2025 Rivers Dental Clinic · Tantra Street, Taifa, Accra · All rights reserved · <a href="/" style="color:rgba(255,255,255,0.4);text-decoration:none">Back to Home</a></p>
-</footer>
-
-<!-- Calendar icon needed by booking form -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-  <symbol id="icon-calendar" viewBox="0 0 16 16">
-    <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/>
-    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/>
-  </symbol>
-</svg>
 
 <!-- ── BOOKING MODAL ──────────────────────────────────────────────────────── -->
 <div id="bookingModal" class="bm-overlay" role="dialog" aria-modal="true" aria-labelledby="bm-title">
@@ -456,6 +372,8 @@ footer p{font-size:0.72rem;color:rgba(255,255,255,0.3)}
     </p>
   </div>
 </div>
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
 
 <style>
 .bm-overlay{position:fixed;inset:0;z-index:500;background:rgba(10,30,50,0.65);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;visibility:hidden;transition:opacity 0.25s ease,visibility 0.25s ease}
@@ -496,7 +414,10 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
 </style>
 
 <script src="/booking.js"></script>
-
+<script>
+  fetch('/footer.html').then(r=>r.text()).then(h=>document.getElementById('footer-placeholder').innerHTML=h);
+</script>
+<!--Booking JS-->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -532,3 +453,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 </body>
 </html>
+
+
+
+
