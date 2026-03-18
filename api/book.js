@@ -9,12 +9,13 @@
 const { google } = require("googleapis");
 const nodemailer = require("nodemailer");
 const crypto = require("crypto");
-
+ 
 const TIMEZONE = "Africa/Accra";
 const SLOT_DURATION_MINS = 60;
 const CLINIC_PHONE = "0302 448742";
 const CLINIC_NAME = "Rivers Dental Clinic";
-const CLINIC_ADDRESS = "Tantra Street, Taifa, Accra (Opposite GOIL Filling Station)";
+const CLINIC_ADDRESS = "Tantra, Accra (Opposite GOIL Filling Station)";
+const CLINIC_EMAIL = "riversdentalghana@gmail.com";
 
 // ─── Generate signed cancel link ──────────────────────────────────────────────
 function generateCancelLink(eventId) {
@@ -34,7 +35,6 @@ const SERVICES = [
   "Teeth Whitening",
   "Root Canal Treatment",
   "Dental Filling",
-  "Orthodontic Consultation",
 ];
 
 // ─── Google Calendar auth ─────────────────────────────────────────────────────
@@ -240,12 +240,101 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso, can
         <tr>
           <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
             <p style="margin:0;font-size:12px;color:#6B7A8D;line-height:1.8">
-              ${CLINIC_NAME} · Tantra Street, Taifa, Accra<br>
+              ${CLINIC_NAME} · Tantra, Accra<br>
               Mon–Fri: 9:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM
             </p>
           </td>
         </tr>
 
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`,
+  });
+}
+
+
+// ─── Send clinic notification email ──────────────────────────────────────────
+async function sendClinicNotification({ name, phone, email, service, timeIso, cancelLink }) {
+  const transporter = getMailTransporter();
+  const { dateStr, timeStr } = formatDateTime(timeIso);
+ 
+  await transporter.sendMail({
+    from: `"${CLINIC_NAME} Bookings" <${process.env.GMAIL_USER}>`,
+    to: CLINIC_EMAIL,
+    subject: `New Appointment — ${name} · ${service} · ${dateStr}`,
+    html: `
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f2f6f9;font-family:'Helvetica Neue',Arial,sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f6f9;padding:40px 16px">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(10,58,99,0.08)">
+ 
+        <tr>
+          <td style="background:#00A9A5;padding:28px 40px;text-align:center">
+            <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.75);font-weight:600">Rivers Dental Clinic</p>
+            <h1 style="margin:0;font-size:20px;font-weight:700;color:#ffffff">📅 New Appointment Booked</h1>
+          </td>
+        </tr>
+ 
+        <tr>
+          <td style="padding:28px 40px 0">
+            <p style="margin:0;font-size:14px;color:#1A2B3C;line-height:1.6">A new appointment has been booked through the website. Details below:</p>
+          </td>
+        </tr>
+ 
+        <tr>
+          <td style="padding:20px 40px">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#F2F6F9;border-radius:14px;overflow:hidden;border:1px solid #D8E8F0">
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Patient Name</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${name}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Phone</p>
+                  <p style="margin:0;font-size:15px;color:#1A2B3C"><a href="tel:${phone.replace(/\s/g, '')}" style="color:#00A9A5;font-weight:600;text-decoration:none">${phone}</a></p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Email</p>
+                  <p style="margin:0;font-size:15px;color:#1A2B3C"><a href="mailto:${email}" style="color:#00A9A5;text-decoration:none">${email}</a></p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Service</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${service}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Date</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${dateStr}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Time</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${timeStr}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+ 
+        <tr>
+          <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
+            <p style="margin:0;font-size:12px;color:#6B7A8D">Booked via the Rivers Dental Clinic website</p>
+          </td>
+        </tr>
+ 
       </table>
     </td></tr>
   </table>
@@ -294,12 +383,19 @@ module.exports = async function handler(req, res) {
     // Generate signed cancellation link
     const cancelLink = generateCancelLink(createdEvent.id);
  
-    // Send confirmation email (non-blocking — booking succeeds even if email fails)
+     // Send confirmation email (non-blocking — booking succeeds even if email fails)
     try {
       await sendConfirmationEmail({ name, phone, email, service, timeIso, cancelLink });
     } catch (emailErr) {
-      console.error("[book] Email send failed (booking still created):", emailErr.message);
-    }  
+      console.error("[book] Patient email failed (booking still created):", emailErr.message);
+    }
+ 
+    // Notify clinic of new booking (non-blocking)
+    try {
+      await sendClinicNotification({ name, phone, email, service, timeIso, cancelLink });
+    } catch (emailErr) {
+      console.error("[book] Clinic notification failed (booking still created):", emailErr.message);
+    }
     
     return res.status(201).json({
       success: true,

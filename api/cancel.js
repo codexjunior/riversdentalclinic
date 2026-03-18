@@ -9,10 +9,121 @@
 
 const { google } = require("googleapis");
 const crypto = require("crypto");
-
+const nodemailer = require("nodemailer");
+ 
 const TIMEZONE = "Africa/Accra";
 const CLINIC_NAME = "Rivers Dental Clinic";
 const CLINIC_PHONE = "0302 448742";
+const CLINIC_EMAIL = "riversdentalghana@gmail.com";
+
+// ─── Nodemailer transporter ───────────────────────────────────────────────────
+function getMailTransporter() {
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.GMAIL_USER,
+      pass: process.env.GMAIL_APP_PASSWORD,
+    },
+  });
+}
+ 
+// ─── Send cancellation notification to clinic ─────────────────────────────────
+async function sendCancellationNotification({ apptDate, apptTime, eventDescription }) {
+  const transporter = getMailTransporter();
+ 
+  // Extract patient details from the event description if available
+  const nameMatch = eventDescription?.match(/Patient: (.+)/);
+  const phoneMatch = eventDescription?.match(/Phone: (.+)/);
+  const emailMatch = eventDescription?.match(/Email: (.+)/);
+  const serviceMatch = eventDescription?.match(/Service: (.+)/);
+ 
+  const patientName = nameMatch?.[1] || "Unknown";
+  const patientPhone = phoneMatch?.[1] || "N/A";
+  const patientEmail = emailMatch?.[1] || "N/A";
+  const service = serviceMatch?.[1] || "N/A";
+ 
+  await transporter.sendMail({
+    from: `"${CLINIC_NAME} Bookings" <${process.env.GMAIL_USER}>`,
+    to: CLINIC_EMAIL,
+    subject: `Appointment Cancelled — ${patientName} · ${apptDate}`,
+    html: `
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f2f6f9;font-family:'Helvetica Neue',Arial,sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f6f9;padding:40px 16px">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(10,58,99,0.08)">
+ 
+        <tr>
+          <td style="background:#b91c1c;padding:28px 40px;text-align:center">
+            <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.75);font-weight:600">Rivers Dental Clinic</p>
+            <h1 style="margin:0;font-size:20px;font-weight:700;color:#ffffff">❌ Appointment Cancelled</h1>
+          </td>
+        </tr>
+ 
+        <tr>
+          <td style="padding:28px 40px 0">
+            <p style="margin:0;font-size:14px;color:#1A2B3C;line-height:1.6">A patient has cancelled their appointment online. The slot is now free.</p>
+          </td>
+        </tr>
+ 
+        <tr>
+          <td style="padding:20px 40px">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#F2F6F9;border-radius:14px;overflow:hidden;border:1px solid #D8E8F0">
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Patient Name</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${patientName}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Phone</p>
+                  <p style="margin:0;font-size:15px;color:#1A2B3C">${patientPhone}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Email</p>
+                  <p style="margin:0;font-size:15px;color:#1A2B3C">${patientEmail}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Service</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${service}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px;border-bottom:1px solid #D8E8F0">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Was Scheduled For</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${apptDate}</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 24px">
+                  <p style="margin:0 0 2px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#6B7A8D">Time</p>
+                  <p style="margin:0;font-size:15px;font-weight:700;color:#0A3A63">${apptTime}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+ 
+        <tr>
+          <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
+            <p style="margin:0;font-size:12px;color:#6B7A8D">Cancelled via the Rivers Dental Clinic website</p>
+          </td>
+        </tr>
+ 
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`,
+  });
+}
 
 // ─── Google auth ──────────────────────────────────────────────────────────────
 function getAuthClient() {
@@ -141,6 +252,16 @@ module.exports = async function handler(req, res) {
       calendarId: process.env.GOOGLE_CALENDAR_ID,
       eventId,
     });
+
+    try {
+      await sendCancellationNotification({
+        apptDate,
+        apptTime,
+        eventDescription: event.description,
+      });
+    } catch (emailErr) {
+      console.error("[cancel] Clinic notification failed:", emailErr.message);
+    }
 
     // Format appointment time for the confirmation page
     const apptDate = appointmentStart.toLocaleDateString("en-GH", {
