@@ -408,20 +408,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
 <script src="/booking.js"></script>
 <script>
   fetch('/footer.html').then(r=>r.text()).then(h=>document.getElementById('footer-placeholder').innerHTML=h);
-</script>
-<!--Booking JS-->
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-
-  // Modal open / close
-  const modal = document.getElementById("bookingModal");
-  function openModal() { modal.classList.add("is-open"); document.body.style.overflow = "hidden"; }
-  function closeModal() { modal.classList.remove("is-open"); document.body.style.overflow = ""; }
-
-  document.querySelectorAll(".open-booking-modal").forEach(btn => btn.addEventListener("click", openModal));
-  document.getElementById("closeBookingModal").addEventListener("click", closeModal);
-  modal.addEventListener("click", function(e) { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", function(e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
 
   // Service switching
   function showService(id) {
@@ -431,17 +417,26 @@ document.addEventListener("DOMContentLoaded", function() {
     const dropdown = document.getElementById("serviceDropdown");
     if (dropdown) dropdown.value = id;
   }
-  document.getElementById("serviceDropdown").addEventListener("change", function() { showService(this.value); });
-
-  // FAQ toggle
-  document.querySelectorAll(".faq-q").forEach(btn => {
-    btn.addEventListener("click", function() { this.parentElement.classList.toggle("open"); });
+ 
+  window.addEventListener("load", function() {
+    // FAQ toggle
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", function() {
+        this.parentElement.classList.toggle("open");
+      });
+    });
+ 
+    // Dropdown change
+    document.getElementById("serviceDropdown").addEventListener("change", function() {
+      showService(this.value);
+    });
+ 
+    // Show first item or URL hash on load
+    const hash = window.location.hash.replace("#", "");
+    const dropdown = document.getElementById("serviceDropdown");
+    const defaultId = hash || (dropdown && dropdown.value) || "dental-checkup";
+    showService(defaultId);
   });
-
-  // URL hash on load
-  const hash = window.location.hash.replace("#", "");
-  if (hash) showService(hash);
-});
 </script>
 </body>
 </html>
