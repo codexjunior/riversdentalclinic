@@ -15,13 +15,22 @@
   // ─── Config ───────────────────────────────────────────────────────────────
   const API_BASE = ""; // same origin; adjust if API lives elsewhere
   const SERVICES = [
-    "Dental Checkup",
+    "Dental Consultation",
     "Teeth Cleaning",
     "Tooth Extraction",
-    "Dental Consultation",
     "Teeth Whitening",
     "Root Canal Treatment",
     "Dental Filling",
+    "Dental Implants",
+    "Crowns & Bridges",
+    "Dentures",
+    "Cosmetic Dentistry",
+    "Teeth Whitening",
+    "Porcelain Veneers",
+    "Gum Treatment",
+    "Full Mouth Restoration",
+    "Aligners",
+    "Braces",
   ];
 
   // ─── DOM refs (populated after DOMContentLoaded) ──────────────────────────
