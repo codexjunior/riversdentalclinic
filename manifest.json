@@ -1,7 +1,7 @@
 {
-  "name": "Rivers Dental Clinic — Staff",
-  "short_name": "RDC Staff",
-  "description": "Staff appointment dashboard",
+  "name": "Rivers Dental Clinic",
+  "short_name": "Rivers",
+  "description": "Rivers Dental Clinic Website",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0A3A63",
