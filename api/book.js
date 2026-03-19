@@ -28,13 +28,22 @@ function generateCancelLink(eventId) {
 }
 
 const SERVICES = [
-  "Dental Checkup",
+  "Dental Consultation",
   "Teeth Cleaning",
   "Tooth Extraction",
-  "Dental Consultation",
   "Teeth Whitening",
   "Root Canal Treatment",
   "Dental Filling",
+  "Dental Implants",
+  "Crowns & Bridges",
+  "Dentures",
+  "Cosmetic Dentistry",
+  "Teeth Whitening",
+  "Porcelain Veneers",
+  "Gum Treatment",
+  "Full Mouth Restoration",
+  "Aligners",
+  "Braces",
 ];
 
 // ─── Google Calendar auth ─────────────────────────────────────────────────────
