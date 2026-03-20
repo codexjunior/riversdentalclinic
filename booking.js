@@ -255,7 +255,7 @@
       } else {
         if (res.status === 409) {
           const selectedTime = timeSelect.options[timeSelect.selectedIndex]?.text || "selected time";
-          showError(`Time overlap: (${selectedTime}). Please choose a different time.`);
+          showError(`Time overlap: ${selectedTime}. Please choose a different time.`);
       } else {
         showError(data.error || "Booking failed. Please try again.");
         }
