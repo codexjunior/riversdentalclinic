@@ -15,23 +15,15 @@
   // ─── Config ───────────────────────────────────────────────────────────────
   const API_BASE = ""; // same origin; adjust if API lives elsewhere
   const SERVICES = [
-    "Dental Consultation",
-    "Teeth Cleaning",
-    "Tooth Extraction",
-    "Teeth Whitening",
-    "Root Canal Treatment",
-    "Dental Filling",
-    "Dental Implants",
-    "Crowns & Bridges",
-    "Dentures",
-    "Cosmetic Dentistry",
-    "Teeth Whitening",
-    "Porcelain Veneers",
-    "Gum Treatment",
-    "Full Mouth Restoration",
-    "Aligners",
-    "Braces",
-  ];
+  "Dental Consultation",
+  "Teeth Cleaning",
+  "Dental Implant Consultation",
+  "Veneers Consultation",
+  "Gum Treatment",
+  "Full Mouth Restoration",
+  "Braces Consultation",
+  "Other",
+  ]
 
   // ─── DOM refs (populated after DOMContentLoaded) ──────────────────────────
   let form, nameInput, phoneInput, emailInput, serviceSelect, dateInput, timeSelect;
@@ -52,20 +44,24 @@
     slotsLoader  = document.getElementById("b-slots-loader");
     submitBtn    = document.getElementById("b-submit");
     feedbackEl   = document.getElementById("b-feedback");
-    
+
     populateServices();
     setDateConstraints();
 
-    // Update confirmation hint in real time
-    const emailHint = document.getElementById("b-email-hint");
-    emailInput.addEventListener("input", function() {
-      emailHint.textContent = this.value.trim()
-        ? `Your appointment confirmation will be sent to ${this.value.trim()}`
-        : "Your appointment confirmation will be sent here";
-    });
     dateInput.addEventListener("change", onDateChange);
+
+    // ── Email hint — update in real time as patient types ──────────────────
+    const emailHint = document.getElementById("b-email-hint");
+    if (emailHint) {
+      emailInput.addEventListener("input", function() {
+        emailHint.textContent = this.value.trim()
+          ? `Your appointment confirmation will be sent to ${this.value.trim()}`
+          : "Your appointment confirmation will be sent here";
+      });
+    }
+    if (serviceSelect) serviceSelect.addEventListener("change", () => { if (dateInput.value) onDateChange(); });
     form.addEventListener("submit", onSubmit);
-    
+
     // ── Modal open / close ──────────────────────────────────────────────────
     const modal   = document.getElementById("bookingModal");
     const openBtn = document.getElementById("openBookingModal");
@@ -74,15 +70,16 @@
     function openModal() {
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
-      // Focus first field for accessibility
       setTimeout(() => nameInput.focus(), 50);
     }
-    window.openBookingModal = openModal;
-    
+
     function closeModal() {
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
     }
+
+    // Expose globally so footer and any other injected HTML can call it
+    window.openBookingModal = openModal;
 
     if (openBtn)  openBtn.addEventListener("click", openModal);
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
@@ -148,7 +145,7 @@
     hideFeedback();
 
     try {
-      const res = await fetch(`${API_BASE}/api/slots?date=${date}`);
+      const res = await fetch(`${API_BASE}/api/slots?date=${date}&service=${encodeURIComponent(serviceSelect.value)}`);
       const data = await res.json();
 
       if (!res.ok) {
@@ -256,9 +253,12 @@
         }
         showSuccessToast(payload);
       } else {
+        if (res.status === 409) {
+          const selectedTime = timeSelect.options[timeSelect.selectedIndex]?.text || "selected time";
+          showError(`Time overlap: (${selectedTime}). Please choose a different time.`);
+      } else {
         showError(data.error || "Booking failed. Please try again.");
-        // If slot was grabbed, refresh available times
-        if (res.status === 409 && dateInput.value) onDateChange();
+        }
       }
     } catch (err) {
       console.error(err);
@@ -362,4 +362,38 @@
     });
   }
 
+function bookappointmentspopup () {
+  document.addEventListener("DOMContentLoaded", function() {
+    // Modal open / close
+    const modal = document.getElementById("bookingModal");
+    function openModal() { modal.classList.add("is-open"); document.body.style.overflow = "hidden"; }
+    function closeModal() { modal.classList.remove("is-open"); document.body.style.overflow = ""; }
+
+    document.querySelectorAll(".open-booking-modal").forEach(btn => btn.addEventListener("click", openModal));
+    document.getElementById("closeBookingModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", function(e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+
+    // Service switching
+    function showService(id) {
+      document.querySelectorAll(".service-panel").forEach(p => p.classList.remove("active"));
+      const panel = document.getElementById("panel-" + id);
+      if (panel) panel.classList.add("active");
+      const dropdown = document.getElementById("serviceDropdown");
+      if (dropdown) dropdown.value = id;
+    }
+    const serviceDropdown = document.getElementById("serviceDropdown");
+    if (serviceDropdown) serviceDropdown.addEventListener("change", function() { showService(this.value); });
+
+    // FAQ toggle
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", function() { this.parentElement.classList.toggle("open"); });
+    });
+
+    // URL hash on load
+    const hash = window.location.hash.replace("#", "");
+    if (hash) showService(hash);
+  });
+}
+bookappointmentspopup ()
 })();
