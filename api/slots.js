@@ -1,9 +1,9 @@
 /**
  * /api/slots.js
- * Returns available 30-minute appointment slots for a given date,
- * after checking Google Calendar for existing events.
+ * Returns available appointment slots for a given date and service,
+ * checking Google Calendar for existing events.
  *
- * Query param: ?date=YYYY-MM-DD
+ * Query params: ?date=YYYY-MM-DD&service=ServiceName
  */
 
 const { google } = require("googleapis");
@@ -15,12 +15,25 @@ const SCHEDULE = {
   3: { open: "09:00", close: "17:00" }, // Wednesday
   4: { open: "09:00", close: "17:00" }, // Thursday
   5: { open: "09:00", close: "17:00" }, // Friday
-  6: { open: "12:00", close: "16:00" }, // Saturday
+  6: { open: "12:00", close: "17:00" }, // Saturday
   0: null,                               // Sunday – closed
 };
 
-const TIMEZONE = "Africa/Accra";
-const SLOT_DURATION_MINS = 60;
+// ─── Service durations (minutes) ─────────────────────────────────────────────
+const SERVICE_DURATIONS = {
+  "Dental Consultation":    30,
+  "Teeth Cleaning":         45,
+  "Dental Implant Consultation":       120,
+  "Veneers Consultation":     120,
+  "Gum Treatment":          90,
+  "Full Mouth Restoration": 180,
+  "Braces Consultation":    60,
+  "Other":                  30,
+};
+
+const DEFAULT_DURATION = 60;
+const SLOT_INTERVAL    = 30; // slots are generated every 30 mins
+const TIMEZONE         = "Africa/Accra";
 
 // ─── Build Google auth client ─────────────────────────────────────────────────
 function getAuthClient() {
@@ -31,8 +44,8 @@ function getAuthClient() {
   });
 }
 
-// ─── Generate all 30-min slots for a day ─────────────────────────────────────
-function generateSlots(dateStr, dayOfWeek) {
+// ─── Generate all 30-min interval slots for a day ────────────────────────────
+function generateSlots(dateStr, dayOfWeek, serviceDuration) {
   const hours = SCHEDULE[dayOfWeek];
   if (!hours) return [];
 
@@ -41,13 +54,14 @@ function generateSlots(dateStr, dayOfWeek) {
   const [closeH, closeM] = hours.close.split(":").map(Number);
 
   let cursor = openH * 60 + openM;
-  const end = closeH * 60 + closeM;
+  const end   = closeH * 60 + closeM;
 
-  while (cursor + SLOT_DURATION_MINS <= end) {
+  // Only generate slots where the full service duration fits before closing
+  while (cursor + serviceDuration <= end) {
     const hh = String(Math.floor(cursor / 60)).padStart(2, "0");
-    const mm = String(cursor % 60).padStart(2, "0");
+    const mm  = String(cursor % 60).padStart(2, "0");
     slots.push(`${dateStr}T${hh}:${mm}:00`);
-    cursor += SLOT_DURATION_MINS;
+    cursor += SLOT_INTERVAL;
   }
   return slots;
 }
@@ -72,15 +86,18 @@ async function fetchBusySlots(auth, dateStr) {
   return busy.map((b) => ({ start: b.start, end: b.end }));
 }
 
-// ─── Check overlap ────────────────────────────────────────────────────────────
-function isSlotBusy(slotStart, busyIntervals) {
-  const slotStartMs = new Date(slotStart).getTime();
-  const slotEndMs = slotStartMs + SLOT_DURATION_MINS * 60 * 1000;
+// ─── Check if a slot is busy for a given service duration ─────────────────────
+// A slot is only busy if booking it (slotStart to slotStart+duration)
+// would overlap with an existing event (busyStart to busyEnd)
+function isSlotBusy(slotStart, serviceDuration, busyIntervals) {
+  const slotStartMs = new Date(slotStart + "Z").getTime();
+  const slotEndMs   = slotStartMs + serviceDuration * 60 * 1000;
 
   return busyIntervals.some((interval) => {
     const busyStart = new Date(interval.start).getTime();
-    const busyEnd = new Date(interval.end).getTime();
-    return slotStartMs < busyEnd && slotEndMs > busyStart;
+    const busyEnd   = new Date(interval.end).getTime();
+    // Overlap: new appointment starts before existing ends AND ends after existing starts
+    return slotStartMs >= busyStart && slotStartMs < busyEnd;
   });
 }
 
@@ -101,7 +118,7 @@ module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
-  const { date } = req.query;
+  const { date, service } = req.query;
 
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return res.status(400).json({ error: "Invalid or missing date parameter (YYYY-MM-DD)" });
@@ -118,18 +135,22 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ slots: [], message: "Clinic is closed on Sundays." });
   }
 
+  // Get service duration — fall back to default if service not found
+  const serviceDuration = SERVICE_DURATIONS[service] || DEFAULT_DURATION;
+
   try {
-    const auth = getAuthClient();
-    const allSlots = generateSlots(date, dow);
+    const auth        = getAuthClient();
+    const allSlots    = generateSlots(date, dow, serviceDuration);
     const busyIntervals = await fetchBusySlots(auth, date);
 
     const slots = allSlots.map((iso) => ({
       iso,
-      label: formatSlot(iso),
-      available: !isSlotBusy(iso, busyIntervals),
+      label:     formatSlot(iso),
+      available: !isSlotBusy(iso, serviceDuration, busyIntervals),
+      duration:  serviceDuration,
     }));
 
-    return res.status(200).json({ slots });
+    return res.status(200).json({ slots, serviceDuration });
   } catch (err) {
     console.error("[slots] Google Calendar error:", err.message || err);
     return res.status(500).json({ error: "Failed to fetch calendar availability. Please try again." });

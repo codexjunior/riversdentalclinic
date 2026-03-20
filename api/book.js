@@ -9,13 +9,29 @@
 const { google } = require("googleapis");
 const nodemailer = require("nodemailer");
 const crypto = require("crypto");
- 
+
 const TIMEZONE = "Africa/Accra";
 const SLOT_DURATION_MINS = 60;
 const CLINIC_PHONE = "0302 448742";
 const CLINIC_NAME = "Rivers Dental Clinic";
-const CLINIC_ADDRESS = "Tantra, Accra (Opposite GOIL Filling Station)";
+const CLINIC_ADDRESS = "Tantra Street, Taifa, Accra (Opposite GOIL Filling Station)";
 const CLINIC_EMAIL = "riversdentalghana@gmail.com";
+
+// ─── Service durations (minutes) ─────────────────────────────────────────────
+const SERVICE_DURATIONS = {
+  "Dental Consultation":    30,
+  "Teeth Cleaning":         45,
+  "Dental Implant Consultation":       120,
+  "Veneers Consultation":     120,
+  "Gum Treatment":          90,
+  "Full Mouth Restoration": 180,
+  "Braces Consultation":    60,
+  "Other":                  30,
+};
+
+function getServiceDuration(service) {
+  return SERVICE_DURATIONS[service] || 60;
+}
 
 // ─── Generate signed cancel link ──────────────────────────────────────────────
 function generateCancelLink(eventId) {
@@ -30,20 +46,12 @@ function generateCancelLink(eventId) {
 const SERVICES = [
   "Dental Consultation",
   "Teeth Cleaning",
-  "Tooth Extraction",
-  "Teeth Whitening",
-  "Root Canal Treatment",
-  "Dental Filling",
-  "Dental Implants",
-  "Crowns & Bridges",
-  "Dentures",
-  "Cosmetic Dentistry",
-  "Teeth Whitening",
-  "Porcelain Veneers",
+  "Dental Implant Consultation",
+  "Veneers Consultation",
   "Gum Treatment",
   "Full Mouth Restoration",
-  "Aligners",
-  "Braces",
+  "Braces Consultation",
+  "Other",
 ];
 
 // ─── Google Calendar auth ─────────────────────────────────────────────────────
@@ -85,10 +93,11 @@ function validateBody(body) {
 }
 
 // ─── Slot availability check ──────────────────────────────────────────────────
-async function isSlotStillFree(auth, slotStartIso) {
+async function isSlotStillFree(auth, slotStartIso, serviceDuration) {
   const calendar = google.calendar({ version: "v3", auth });
-  const slotStart = new Date(slotStartIso);
-  const slotEnd = new Date(slotStart.getTime() + SLOT_DURATION_MINS * 60 * 1000);
+  const isoUtc = slotStartIso.endsWith("Z") ? slotStartIso : slotStartIso + "Z";
+  const slotStart = new Date(isoUtc);
+  const slotEnd = new Date(slotStart.getTime() + serviceDuration * 60 * 1000);
 
   const response = await calendar.freebusy.query({
     requestBody: {
@@ -106,8 +115,11 @@ async function isSlotStillFree(auth, slotStartIso) {
 // ─── Create calendar event ────────────────────────────────────────────────────
 async function createCalendarEvent(auth, { name, phone, email, service, timeIso }) {
   const calendar = google.calendar({ version: "v3", auth });
-  const startTime = new Date(timeIso);
-  const endTime = new Date(startTime.getTime() + SLOT_DURATION_MINS * 60 * 1000);
+  // Ensure timeIso is treated as UTC (Accra is UTC+0 so no conversion needed)
+  const isoUtc = timeIso.endsWith("Z") ? timeIso : timeIso + "Z";
+  const startTime = new Date(isoUtc);
+  const serviceDuration = getServiceDuration(service);
+  const endTime = new Date(startTime.getTime() + serviceDuration * 60 * 1000);
 
   const event = {
     summary: `${name} — ${service}`,
@@ -249,7 +261,7 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso, can
         <tr>
           <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
             <p style="margin:0;font-size:12px;color:#6B7A8D;line-height:1.8">
-              ${CLINIC_NAME} · Tantra, Accra<br>
+              ${CLINIC_NAME} · Tantra Street, Taifa, Accra<br>
               Mon–Fri: 9:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM
             </p>
           </td>
@@ -263,12 +275,11 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso, can
   });
 }
 
-
 // ─── Send clinic notification email ──────────────────────────────────────────
 async function sendClinicNotification({ name, phone, email, service, timeIso, cancelLink }) {
   const transporter = getMailTransporter();
   const { dateStr, timeStr } = formatDateTime(timeIso);
- 
+
   await transporter.sendMail({
     from: `"${CLINIC_NAME} Bookings" <${process.env.GMAIL_USER}>`,
     to: CLINIC_EMAIL,
@@ -281,20 +292,20 @@ async function sendClinicNotification({ name, phone, email, service, timeIso, ca
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f6f9;padding:40px 16px">
     <tr><td align="center">
       <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(10,58,99,0.08)">
- 
+
         <tr>
           <td style="background:#00A9A5;padding:28px 40px;text-align:center">
             <p style="margin:0 0 4px;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.75);font-weight:600">Rivers Dental Clinic</p>
             <h1 style="margin:0;font-size:20px;font-weight:700;color:#ffffff">📅 New Appointment Booked</h1>
           </td>
         </tr>
- 
+
         <tr>
           <td style="padding:28px 40px 0">
             <p style="margin:0;font-size:14px;color:#1A2B3C;line-height:1.6">A new appointment has been booked through the website. Details below:</p>
           </td>
         </tr>
- 
+
         <tr>
           <td style="padding:20px 40px">
             <table width="100%" cellpadding="0" cellspacing="0" style="background:#F2F6F9;border-radius:14px;overflow:hidden;border:1px solid #D8E8F0">
@@ -337,13 +348,13 @@ async function sendClinicNotification({ name, phone, email, service, timeIso, ca
             </table>
           </td>
         </tr>
- 
+
         <tr>
           <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
             <p style="margin:0;font-size:12px;color:#6B7A8D">Booked via the Rivers Dental Clinic website</p>
           </td>
         </tr>
- 
+
       </table>
     </td></tr>
   </table>
@@ -379,7 +390,7 @@ module.exports = async function handler(req, res) {
   try {
     const auth = getAuthClient();
 
-    const free = await isSlotStillFree(auth, timeIso);
+    const free = await isSlotStillFree(auth, timeIso, getServiceDuration(service));
     if (!free) {
       return res.status(409).json({
         error: "This time slot was just booked by someone else. Please choose a different time.",
@@ -392,13 +403,13 @@ module.exports = async function handler(req, res) {
     // Generate signed cancellation link
     const cancelLink = generateCancelLink(createdEvent.id);
  
-     // Send confirmation email (non-blocking — booking succeeds even if email fails)
+    // Send confirmation email (non-blocking — booking succeeds even if email fails)
     try {
       await sendConfirmationEmail({ name, phone, email, service, timeIso, cancelLink });
     } catch (emailErr) {
       console.error("[book] Patient email failed (booking still created):", emailErr.message);
     }
- 
+
     // Notify clinic of new booking (non-blocking)
     try {
       await sendClinicNotification({ name, phone, email, service, timeIso, cancelLink });
