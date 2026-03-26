@@ -261,7 +261,7 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso, can
         <tr>
           <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
             <p style="margin:0;font-size:12px;color:#6B7A8D;line-height:1.8">
-              ${CLINIC_NAME} · Tantra Street, Taifa, Accra<br>
+            <a href="https://riversdentalclinic.vercel.app" style ="text-decoration: none"> ${CLINIC_NAME} </a> · Tantra Street, Taifa, Accra<br>
               Mon–Fri: 9:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM
             </p>
           </td>
