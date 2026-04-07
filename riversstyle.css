@@ -259,13 +259,16 @@ section{padding:3rem 1.2rem}
 
 /* FAQs */
 .faq-heading{font-size:1.3rem;color:var(--blue);font-weight:700;margin:2.5rem 0 1rem;padding-top:2rem;border-top:1px solid var(--border)}
-.faq-item{border-bottom:1px solid var(--border)}
-.faq-q{width:100%;background:none;border:none;padding:1rem 0;text-align:left;font-size:0.88rem;font-weight:600;color:var(--blue);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Inter',sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.faq-icon{font-size:1.1rem;color:var(--teal);flex-shrink:0;transition:transform 0.25s;line-height:1}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.faq-item{border-bottom:1px solid var(--border);list-style:none}
+.faq-item summary.faq-q{list-style:none;width:100%;background:none;border:none;padding:1rem 0;text-align:left;font-size:0.88rem;font-weight:600;color:var(--blue);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Inter',sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.faq-item summary.faq-q::-webkit-details-marker{display:none}
+.faq-item summary.faq-q::marker{display:none}
+.faq-icon{font-size:1.4rem;color:var(--teal);flex-shrink:0;line-height:1;transition:transform 0.25s ease}
+.faq-icon::before{content:'+'}
+.faq-item[open] .faq-icon{transform:rotate(45deg)}
+.faq-a{overflow:hidden;animation:faqOpen 0.28s ease}
 .faq-a p{font-size:0.85rem;line-height:1.8;color:var(--muted);padding-bottom:1rem}
-.faq-item.open .faq-a{max-height:200px}
-.faq-item.open .faq-icon{transform:rotate(45deg)}
+@keyframes faqOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
 /* Book CTA strip */
 .panel-cta{margin-top:2.5rem;background:linear-gradient(135deg,var(--blue),#0d5295);border-radius:16px;padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
