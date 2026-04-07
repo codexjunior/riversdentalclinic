@@ -419,16 +419,20 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
   }
  
   window.addEventListener("load", function() {
-    // FAQ toggle
+    // FAQ toggle — unified handler for desktop and mobile
     document.querySelectorAll(".faq-q").forEach(btn => {
-      function handleFaqToggle(e) {
+      let didTouch = false;
+      btn.addEventListener("touchend", function(e) {
         e.preventDefault();
+        didTouch = true;
         btn.parentElement.classList.toggle("open");
-      }
-      btn.addEventListener("click", handleFaqToggle);
-      btn.addEventListener("touchend", handleFaqToggle, { passive: false });
+      }, { passive: false });
+      btn.addEventListener("click", function() {
+        if (didTouch) { didTouch = false; return; } // suppress the ghost click after touch
+        btn.parentElement.classList.toggle("open");
+      });
     });
- 
+
     // Dropdown change
     document.getElementById("serviceDropdown").addEventListener("change", function() {
       showService(this.value);
