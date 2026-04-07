@@ -159,7 +159,7 @@ async function onDateChange() {
     // Check if public holiday
     const holidayName = getHolidayName(date);
     if (holidayName) {
-      showTimeMessage(`Public Holiday — ${holidayName}. Please select another day.`);
+      showTimeMessage(`Public Holiday — ${holidayName}`);
       return;
     }
 
