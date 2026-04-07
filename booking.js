@@ -25,6 +25,29 @@
   "Other",
   ]
 
+  // ─── Ghana Public Holidays (MM-DD, applies every year) ───────────────────
+  const GHANA_HOLIDAYS = {
+    "01-01": "New Year's Day",
+    "03-06": "Independence Day",
+    "04-03": "Good Friday",
+    "04-04": "Easter Saturday",
+    "04-05": "Easter Sunday",
+    "04-06": "Easter Monday",
+    "05-01": "Workers' Day",
+    "07-01": "Republic Day",
+    "08-04": "Founders' Day",
+    "09-21": "Kwame Nkrumah Memorial Day",
+    "12-25": "Christmas Day",
+    "12-26": "Boxing Day",
+    "12-31": "31st December",
+  };
+
+  function getHolidayName(dateStr) {
+    if (!dateStr) return null;
+    const mmdd = dateStr.slice(5); // "YYYY-MM-DD" → "MM-DD"
+    return GHANA_HOLIDAYS[mmdd] || null;
+  }
+
   // ─── DOM refs (populated after DOMContentLoaded) ──────────────────────────
   let form, nameInput, phoneInput, emailInput, serviceSelect, dateInput, timeSelect;
   let timeWrapper, slotsLoader, submitBtn, feedbackEl;
@@ -129,9 +152,16 @@
   }
 
   // ─── Date change handler ──────────────────────────────────────────────────
-  async function onDateChange() {
+async function onDateChange() {
     const date = dateInput.value;
     if (!date) return;
+
+    // Check if public holiday
+    const holidayName = getHolidayName(date);
+    if (holidayName) {
+      showTimeMessage(`Public Holiday — ${holidayName}. Please select another day.`);
+      return;
+    }
 
     // Check if Sunday
     const dow = new Date(`${date}T12:00:00`).getDay();
@@ -139,7 +169,7 @@
       showTimeMessage("We are closed on Sundays. Please select another day.");
       return;
     }
-
+    
     showSlotsLoader(true);
     clearTimeSlots();
     hideFeedback();
@@ -294,13 +324,18 @@
       serviceSelect.focus();
       return false;
     }
+    if (getHolidayName(dateInput.value)) {
+      showError("Public holiday. Please choose another day.");
+      dateInput.focus();
+      return false;
+    }
     if (!dateInput.value) {
-      showError("Please choose a date.");
+      showError("Date Unavailable.");
       dateInput.focus();
       return false;
     }
     if (!timeSelect.value) {
-      showError("Please select an available time slot.");
+      showError("Time slot unavailable.");
       timeSelect.focus();
       return false;
     }

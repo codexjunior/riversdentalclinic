@@ -421,9 +421,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
   window.addEventListener("load", function() {
     // FAQ toggle
     document.querySelectorAll(".faq-q").forEach(btn => {
-      btn.addEventListener("click", function() {
-        this.parentElement.classList.toggle("open");
-      });
+      function handleFaqToggle(e) {
+        e.preventDefault();
+        btn.parentElement.classList.toggle("open");
+      }
+      btn.addEventListener("click", handleFaqToggle);
+      btn.addEventListener("touchend", handleFaqToggle, { passive: false });
     });
  
     // Dropdown change
