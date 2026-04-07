@@ -419,30 +419,37 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0.5;cursor:pointer
   }
  
   window.addEventListener("load", function() {
-    // FAQ toggle — unified handler for desktop and mobile
+  // FAQ toggle — robust for desktop and mobile
+  function attachFaq() {
     document.querySelectorAll(".faq-q").forEach(btn => {
+      if (btn._faqBound) return; // prevent double-binding
+      btn._faqBound = true;
       let didTouch = false;
       btn.addEventListener("touchend", function(e) {
         e.preventDefault();
         didTouch = true;
         btn.parentElement.classList.toggle("open");
       }, { passive: false });
-      btn.addEventListener("click", function() {
-        if (didTouch) { didTouch = false; return; } // suppress the ghost click after touch
+      btn.addEventListener("click", function(e) {
+        if (didTouch) { didTouch = false; return; }
         btn.parentElement.classList.toggle("open");
       });
     });
+  }
 
-    // Dropdown change
-    document.getElementById("serviceDropdown").addEventListener("change", function() {
-      showService(this.value);
-    });
- 
-    // Show first item or URL hash on load
-    const hash = window.location.hash.replace("#", "");
-    const dropdown = document.getElementById("serviceDropdown");
-    const defaultId = hash || (dropdown && dropdown.value) || "dental-checkup";
-    showService(defaultId);
+  attachFaq();
+
+  // Dropdown change
+  document.getElementById("serviceDropdown").addEventListener("change", function() {
+    showService(this.value);
+    setTimeout(attachFaq, 50); // re-attach after panel switch in case DOM updated
+  });
+
+  // Show first item or URL hash on load
+  const hash = window.location.hash.replace("#", "");
+  const dropdown = document.getElementById("serviceDropdown");
+  const defaultId = hash || (dropdown && dropdown.value) || "dental-checkup";
+  showService(defaultId);
   });
 </script>
 </body>
