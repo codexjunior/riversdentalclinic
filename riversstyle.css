@@ -282,3 +282,20 @@ section{padding:3rem 1.2rem}
   .services-layout{padding:2rem 1.5rem}
   .service-image{height:220px}
 }
+
+/* ── Redesign: calm, plain, one river curve ── */
+:root{--teal:#007A77;--teal-light:#EAF3F3}
+body .section-tag,body .hero-badge,body .why-icon,body .service-num,body .page-tag,body .service-tag-sm{display:none}
+body h1,body h2,body .bm-title{font-family:'Libre Baskerville',serif;letter-spacing:0}
+body h1 em,body h2 em{font-style:normal!important;color:inherit!important}
+body .hero-content h1 em{display:inline-block;padding-bottom:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C50 0 90 12 130 7S180 3 198 5' fill='none' stroke='%235EC4C0' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 12px no-repeat}
+body .hero-bg img{transform:none;opacity:1}
+body .hero-bg::after{background:linear-gradient(90deg,rgba(10,42,71,.88),rgba(10,42,71,.62) 55%,rgba(10,42,71,.3))}
+body .page-hero,body .appt-section,body .panel-cta{background:var(--blue)}
+body .btn-primary,body .btn-secondary,body .btn-white,body .btn-outline-white,body .nav-cta,body .b-submit-btn,body .google-reviews{border-radius:8px}
+body .why-card,body .review-card,body .services-grid,body .gi,body .panel-cta,body .service-image{border-radius:12px}
+body .review-text{font-style:normal}
+body .reveal{opacity:1;transform:none;transition:none}
+body .why-card:hover,body .gi:hover img,body .sticky-btn:hover,body .btn-primary:hover,body .btn-white:hover,body .b-submit-btn:hover{transform:none;box-shadow:none}
+body a:focus-visible,body button:focus-visible,body summary:focus-visible{outline:3px solid #4DA6FF;outline-offset:2px}
+@media(max-width:580px){body .hero-bg::after{background:rgba(10,42,71,.78)}}

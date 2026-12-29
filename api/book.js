@@ -9,6 +9,7 @@
 const { google } = require("googleapis");
 const nodemailer = require("nodemailer");
 const crypto = require("crypto");
+const { checkSlot } = require("../lib/clinic");
 
 const TIMEZONE = "Africa/Accra";
 const SLOT_DURATION_MINS = 60;
@@ -77,11 +78,11 @@ function getMailTransporter() {
 // ─── Validate input ───────────────────────────────────────────────────────────
 function validateBody(body) {
   const { name, phone, email, service, date, timeIso } = body;
-  if (!name || typeof name !== "string" || name.trim().length < 2)
+  if (typeof name !== "string" || !/^[\p{L}\p{M} .'’-]{2,60}$/u.test(name.trim()) || /\.\p{L}{2,}/u.test(name))
     return "Full name is required.";
-  if (!phone || phone.replace(/\s/g, "").length < 7)
+  if (typeof phone !== "string" || !/^\+?[\d ()-]{7,20}$/.test(phone.trim()))
     return "A valid phone number is required.";
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if (typeof email !== "string" || email.length > 254 || !/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]+$/.test(email))
     return "A valid email address is required.";
   if (!service || !SERVICES.includes(service))
     return "Please select a valid service.";
@@ -89,6 +90,8 @@ function validateBody(body) {
     return "Invalid date format.";
   if (!timeIso || isNaN(new Date(timeIso).getTime()))
     return "Invalid time slot.";
+  const slotError = checkSlot(date, timeIso, getServiceDuration(service));
+  if (slotError) return slotError;
   return null;
 }
 
@@ -262,7 +265,7 @@ async function sendConfirmationEmail({ name, phone, email, service, timeIso, can
           <td style="background:#F2F6F9;padding:20px 40px;text-align:center;border-top:1px solid #D8E8F0">
             <p style="margin:0;font-size:12px;color:#6B7A8D;line-height:1.8">
             <a href="https://riversdentalclinic.vercel.app" style ="text-decoration: none"> ${CLINIC_NAME} </a> · Tantra Street, Taifa, Accra<br>
-              Mon–Fri: 9:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 4:00 PM
+              Mon–Fri: 8:00 AM – 5:00 PM &nbsp;·&nbsp; Sat: 12:00 PM – 2:00 PM
             </p>
           </td>
         </tr>

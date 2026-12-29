@@ -7,15 +7,16 @@
  */
 
 const { google } = require("googleapis");
+const { isHoliday } = require("../lib/clinic");
 
 // ─── Clinic schedule ──────────────────────────────────────────────────────────
 const SCHEDULE = {
-  1: { open: "09:00", close: "17:00" }, // Monday
-  2: { open: "09:00", close: "17:00" }, // Tuesday
-  3: { open: "09:00", close: "17:00" }, // Wednesday
-  4: { open: "09:00", close: "17:00" }, // Thursday
-  5: { open: "09:00", close: "17:00" }, // Friday
-  6: { open: "12:00", close: "17:00" }, // Saturday
+  1: { open: "08:00", close: "17:00" }, // Monday
+  2: { open: "08:00", close: "17:00" }, // Tuesday
+  3: { open: "08:00", close: "17:00" }, // Wednesday
+  4: { open: "08:00", close: "17:00" }, // Thursday
+  5: { open: "08:00", close: "17:00" }, // Friday
+  6: { open: "12:00", close: "14:00" }, // Saturday
   0: null,                               // Sunday – closed
 };
 
@@ -97,7 +98,7 @@ function isSlotBusy(slotStart, serviceDuration, busyIntervals) {
     const busyStart = new Date(interval.start).getTime();
     const busyEnd   = new Date(interval.end).getTime();
     // Overlap: new appointment starts before existing ends AND ends after existing starts
-    return slotStartMs >= busyStart && slotStartMs < busyEnd;
+    return slotStartMs < busyEnd && slotEndMs > busyStart;
   });
 }
 
@@ -135,6 +136,10 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ slots: [], message: "Clinic is closed on Sundays." });
   }
 
+  if (isHoliday(date)) {
+    return res.status(200).json({ slots: [], message: "Clinic is closed on public holidays." });
+  }
+
   // Get service duration — fall back to default if service not found
   const serviceDuration = SERVICE_DURATIONS[service] || DEFAULT_DURATION;
 
@@ -146,7 +151,7 @@ module.exports = async function handler(req, res) {
     const slots = allSlots.map((iso) => ({
       iso,
       label:     formatSlot(iso),
-      available: !isSlotBusy(iso, serviceDuration, busyIntervals),
+      available: new Date(iso + "Z") > new Date() && !isSlotBusy(iso, serviceDuration, busyIntervals),
       duration:  serviceDuration,
     }));
 
